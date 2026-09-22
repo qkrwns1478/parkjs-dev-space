@@ -10,14 +10,13 @@ import {
   // Databases
   SiMongodb, SiMysql, SiPostgresql, SiClickhouse, SiPrisma, SiRedis,
   // Cloud/DevOps
-  SiAmazon, SiVercel, SiApachekafka,
+  SiVercel, SiApachekafka, SiTerraform, SiPrometheus, SiGrafana, SiGithubactions,
   // Build Tools
   SiGradle, SiVite
 } from 'react-icons/si';
 import { RiOpenaiFill, RiSupabaseFill } from "react-icons/ri";
 
-// 기본 아이콘들 (Simple Icons에 없는 기술들 대용)
-import { FaCode, FaDatabase, FaTools, FaCog, FaMicrochip } from 'react-icons/fa';
+import { FaAws, FaCode, FaDatabase, FaDocker, FaTools, FaCog, FaMicrochip } from 'react-icons/fa';
 
 export type IconComponent = React.ComponentType<{ className?: string }>;
 
@@ -60,9 +59,15 @@ export const techIconMap: Record<string, IconComponent> = {
   'OpenAI': RiOpenaiFill,
 
   // Cloud & DevOps
-  'AWS EC2': SiAmazon,
+  'AWS': FaAws,
+  'Terraform': SiTerraform,
+  'GitHub Actions': SiGithubactions,
+  'Docker': FaDocker,
   'Vercel': SiVercel,
   'Kafka': SiApachekafka,
+  'Prometheus': SiPrometheus,
+  'Grafana': SiGrafana,
+  'Loki': SiGrafana,
   
   // Build Tools & State Management
   'Gradle': SiGradle,

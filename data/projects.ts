@@ -23,6 +23,77 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'sanji-jk',
+    active: true,
+    category: ['DevOps'],
+    period: '2026.06 ~ 2026.07',
+    stack: ['AWS', 'Terraform', 'GitHub Actions', 'Docker', 'Redis', 'Kafka', 'Prometheus', 'Grafana', 'Loki'],
+    github: 'https://github.com/BankRupang/san-ji-jik-kyeng',
+    details: '/projects/sanji-jk',
+    translations: {
+      Kor: {
+        title: '산지직경',
+        desc: '실시간 B2B 농수산물 경매 플랫폼',
+        summary: '실시간 경매 트래픽과 서비스별 운영 특성을 고려한 AWS 인프라 및 배포 환경 설계',
+        asis: [
+          '수동 AWS 리소스 관리에 따른 dev/prod 환경 설정 차이 및 재구축 누락 가능성',
+          'ECS 10개 서비스 동시 롤링 배포 시 Fargate On-Demand 한도 초과(39 vCPU / 30 vCPU)',
+          'latest 이미지 태그 사용으로 인한 배포 버전 추적 및 즉시 롤백의 어려움',
+          'Kafka·모니터링 EC2 수동 배포에 따른 서버별 운영 부담'
+        ],
+        challenge: [
+          'Terraform 8개 모듈 분리 및 서비스 정의 Map 기반 App 9개 ECS 리소스 일괄 생성',
+          '환경별 변수 주입으로 dev/prod Kafka 대수 및 인스턴스 사양 분리',
+          'ECS 10개 서비스를 4개 Wave로 분할한 순차 배포',
+          'Commit SHA 기반 Docker 이미지 태그 및 Task Definition Revision 관리',
+          'S3 + SSM Run Command 기반 Kafka 3대·모니터링 EC2 원격 배포 자동화'
+        ],
+        tobe: [
+          'terraform apply 한 번으로 구축·destroy 이후 재현 가능한 IaC 환경 확보',
+          'Fargate 계정 한도 내 10개 ECS 서비스 안정 배포 CI/CD 파이프라인 구축',
+          '이미지·Task Definition 단위의 배포 커밋 추적 및 즉시 롤백 구조 확보',
+          'SSH 없이 SSM으로 관리하는 EC2 배포·운영 자동화'
+        ],
+        role: [
+          'CCU 1만~2만·단일 경매 500~1,000 TPS 기준 AWS 인프라 및 배포 환경 설계',
+          'Bid 서비스 CPU Target Tracking + 마감 시간대 Scheduled Scaling 적용',
+          'Prometheus·Grafana·Loki 및 Kafka JMX Exporter 구성, Grafana Alerting-Slack 연동',
+          'Spring 서비스 10개를 포함한 22개 서비스 Docker Compose 통합'
+        ]
+      },
+      Eng: {
+        title: 'Sanji Jikgyeong',
+        desc: 'Real-Time B2B Agricultural & Seafood Auction Platform',
+        summary: 'Designed AWS infrastructure and deployment environments for real-time auction traffic and service-specific operational characteristics.',
+        asis: [
+          'Manual AWS resource management risked configuration drift between dev/prod and omissions during reconstruction.',
+          'Rolling out 10 ECS services at once required about 39 vCPU, exceeding the 30 vCPU Fargate On-Demand account quota.',
+          'Using the `latest` image tag made deployed versions difficult to trace and roll back immediately.',
+          'Manual Kafka and monitoring EC2 deployments created operational overhead for per-server work and verification.'
+        ],
+        challenge: [
+          'Split AWS infrastructure into eight Terraform modules and provisioned ECS resources for nine apps through a service-definition map and iteration.',
+          'Used the same Terraform modules with environment-specific variables to differentiate Kafka counts and instance specifications for dev/prod.',
+          'Divided 10 ECS services into four sequential deployment waves, capping peak usage at about 27.5 vCPU.',
+          'Fixed Docker image tags to commit SHAs and registered a new Task Definition revision for every deployment.',
+          'Automated remote deployment and health checks for three Kafka instances and a monitoring EC2 through S3 configuration delivery and SSM Run Command.'
+        ],
+        tobe: [
+          'Built reproducible IaC infrastructure that can be provisioned with one terraform apply, even after destroy.',
+          'Built a CI/CD pipeline that reliably deploys 10 ECS services without exceeding the Fargate account quota.',
+          'Enabled commit-level deployment traceability and immediate rollback through image and Task Definition revisions.',
+          'Automated EC2 deployments and operational status management through SSM without SSH access.'
+        ],
+        role: [
+          'Designed AWS infrastructure and deployment environments for 10,000–20,000 CCU and 500–1,000 TPS per auction.',
+          'Applied CPU target tracking and deadline-time scheduled scaling to the Bid service.',
+          'Configured Prometheus, Grafana, Loki, Kafka JMX Exporter, and Grafana Alerting-Slack integration.',
+          'Integrated 22 services, including 10 Spring services, with Docker Compose.'
+        ]
+      }
+    }
+  },
+  {
     id: 'sparta-logistics',
     active: true,
     category: ['Backend'],
@@ -244,7 +315,8 @@ export const projects: Project[] = [
     github: 'https://github.com/qkrwns1478/eip-practice',
     translations: {
       Kor: {
-        title: '정보처리기사 실기 퀴즈 앱',
+        title: 'EIP Practice',
+        desc: '정보처리기사 실기 퀴즈 앱',
         summary: '정보처리기사 실기 대비 랜덤 퀴즈 애플리케이션',
         role: ['Vue.js 학습 및 적용']
       },
