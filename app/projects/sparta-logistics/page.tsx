@@ -51,7 +51,7 @@ export default function SpartaLogisticsDetail() {
         subtitle="MSA 기반 B2B 물류 플랫폼"
         period="2026.05 – 2026.06"
         summary="MSA 기반 물류 플랫폼의 주문 도메인 담당으로서 Kafka Saga 패턴으로 5개 서비스 간 분산 트랜잭션을 처리하고, Redis 분산 락과 Outbox 패턴으로 동시성 안전성 및 이벤트 신뢰성을 확보했습니다."
-        links={[{ href: "https://github.com/qkrwns1478/sparta-logistics", label: "깃허브 레포지토리" }]}
+        links={[{ href: "https://github.com/swissmissed2/sparta-logistics", label: "깃허브 레포지토리" }]}
       />
 
       <div className="mt-10">
@@ -95,7 +95,15 @@ export default function SpartaLogisticsDetail() {
             ]}
           />
         </Block>
-        <Block title="2. AI 워크플로우 구조화">
+        <Block title="2. 스크럼 진행과 Saga 설계 문서를 통한 합의">
+          <Bullets
+            items={[
+              "프로젝트 초기에 서비스 사이의 트랜잭션 처리 방식을 정하지 못해 개발 방향의 결정이 늦어지자, 스크럼 진행을 자원해서 맡아 매일 회의에서 결정해야 할 사항을 정리하고 논의를 진행했습니다.",
+              "팀이 함께 사용하는 Saga 설계 문서에 단계별 이벤트와 결정이 필요한 사항을 기록하고, 담당자 간 합의가 필요한 사항은 선택지와 각각의 비용을 함께 적어 해당 서비스의 담당자와 결정했습니다.",
+            ]}
+          />
+        </Block>
+        <Block title="3. AI 워크플로우 구조화">
           <Bullets
             items={[
               "작업 범위 이탈과 변경 리스크를 방지하기 위해 AI에게 구현 전 계획 문서를 먼저 작성하게 한 뒤 직접 승인하거나 수정했습니다. SA 문서의 추상적 명세(예: '서비스 간 통신은 메시징 기반 구조 고려')가 구체적 구현 계획으로 변환되는 과정을 이 방식으로 제어했습니다.",
@@ -253,6 +261,22 @@ export default function SpartaLogisticsDetail() {
                   </>
                 ),
               },
+              {
+                kind: "problem",
+                label: "문제 3",
+                content: (
+                  <p>
+                    주문 취소는 HTTP 응답 이후에도 배송 취소와 재고 복구가 비동기로 진행됩니다. 처음에는 취소 API가 응답을
+                    반환할 때 취소 진행 상태를 해제했는데, 이후에 도착한 이벤트가 취소 중인 주문을 다시 확정하려는 경합이
+                    발생했습니다.
+                  </p>
+                ),
+              },
+              {
+                kind: "solution",
+                label: "해결 3",
+                content: <p>취소 진행 상태의 해제 시점을 Saga가 완료되거나 실패에서 복구된 시점으로 변경했습니다.</p>,
+              },
             ]}
           />
           <Figure
@@ -264,7 +288,39 @@ export default function SpartaLogisticsDetail() {
           />
         </Block>
 
-        <Block title="2. Outbox 패턴으로 이벤트 유실 방지">
+        <Block title="2. 배송이 여러 건으로 나뉘는 주문의 확정 조건">
+          <CaseSteps
+            steps={[
+              {
+                kind: "problem",
+                content: (
+                  <p>
+                    하나의 주문이 출발 허브에 따라 여러 배송으로 나뉘면서 주문 서비스가 배송 생성 이벤트를 여러 번 받게
+                    되었습니다. 첫 번째 이벤트만 받고 주문을 확정하면 나머지 배송의 생성이 실패해도 주문이 확정된 상태로
+                    남습니다.
+                  </p>
+                ),
+              },
+              {
+                kind: "solution",
+                content: (
+                  <>
+                    <p>
+                      Saga 설계 문서에 선택지 세 가지와 각각의 비용을 정리해 배송 담당 팀원과 논의했고, 배송 생성 이벤트에
+                      전체 배송 수를 포함하기로 결정했습니다.
+                    </p>
+                    <p>
+                      주문 서비스에는 주문과 배송의 매핑 테이블을 추가해 중복 이벤트를 무시하고, 필요한 배송이 모두
+                      생성되었을 때만 주문을 확정하도록 구현했습니다.
+                    </p>
+                  </>
+                ),
+              },
+            ]}
+          />
+        </Block>
+
+        <Block title="3. Outbox 패턴으로 이벤트 유실 방지">
           <CaseSteps
             steps={[
               {
@@ -314,7 +370,7 @@ export default function SpartaLogisticsDetail() {
           />
         </Block>
 
-        <Block title="3. Kafka를 선택한 이유 (vs RabbitMQ)">
+        <Block title="4. Kafka를 선택한 이유 (vs RabbitMQ)">
           <ul className="grid gap-3 md:grid-cols-3">
             {kafkaReasons.map((r) => (
               <li key={r.title} className="rounded-xl border border-line bg-surface p-5">
@@ -325,7 +381,7 @@ export default function SpartaLogisticsDetail() {
           </ul>
         </Block>
 
-        <Block title="4. EmbeddedKafka 기반 통합 테스트">
+        <Block title="5. EmbeddedKafka 기반 통합 테스트">
           <Bullets
             items={[
               <>
@@ -400,7 +456,7 @@ export default function SpartaLogisticsDetail() {
               "DeliveryService",
               "OrderService, SlackService",
               <>
-                <Code>ACCEPTED</Code> 전이 + AI 납기 산출
+                <Code>ACCEPTED</Code> 전이(전체 배송 생성 시) + AI 납기 산출
               </>,
             ],
             [<Code key="t">delivery.creation.failed</Code>, "DeliveryService", "OrderService", <>주문 <Code>CANCELLED</Code> 보상</>],
@@ -441,10 +497,10 @@ export default function SpartaLogisticsDetail() {
           rows={[
             [
               "이벤트 중복 처리",
-              "상태 가드(상태 전이)로만 대응",
               <>
-                <Code>eventId</Code> 기반 dedup 테이블 추가
+                <Code>eventId</Code> 기반 dedup 테이블(주문·허브 재고 컨슈머)과 상태 가드
               </>,
+              "나머지 컨슈머에도 dedup 적용",
             ],
             [
               "CANCELLING 고착 알림",
@@ -455,7 +511,6 @@ export default function SpartaLogisticsDetail() {
             ],
             ["Outbox FAILED 알림", "로그만 기록", "Slack 알림 또는 DLT 연동"],
             ["Redis 장애 대응", "없음", "Circuit Breaker 또는 Redisson Watch-dog"],
-            ["at-least-once 중복 발행", "컨슈머 상태 가드", "진정한 멱등성은 dedup 테이블 필요"],
           ]}
         />
       </Section>

@@ -20,7 +20,7 @@ export default function KioskBackofficeDetail() {
       <DetailHeader
         title="키오스크 버전 관리"
         subtitle="모키(MOKI) 현장실습 과제 프로젝트"
-        period="2024.02"
+        period="2024.01 - 2024.02"
         summary="매장 키오스크는 사업자번호로 자신의 키오스크 타입을 찾고, 업데이트 서버는 그 타입의 메인 버전 APK를 내려 줍니다. 3명이 진행한 업데이트 서버에서 관리자가 사용하는 웹 화면을 맡았고, 별도로 다운로드 센터에 게시되는 앱 목록을 관리하는 관리자 페이지를 만들었습니다."
       />
 

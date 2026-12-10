@@ -10,6 +10,7 @@ export interface Project {
   details?: string;
   title: string;
   desc?: string;
+  award?: string;
   summary: string;
   asis?: string[];
   challenge?: string[];
@@ -22,7 +23,7 @@ export const projects: Project[] = [
     id: 'klicklab-v2',
     active: true,
     category: ['Backend', 'AI'],
-    period: '2026.11 ~ 2026.12',
+    period: '2026.11 – 2026.12',
     stack: ['Spring Boot', 'PostgreSQL', 'Python', 'FastAPI', 'MCP', 'React', 'TypeScript', 'OpenAI', 'Ollama', 'Langfuse', 'GitHub Actions'],
     github: 'https://github.com/qkrwns1478/KlickLab/tree/release/2.1.0',
     details: '/projects/klicklab-v2',
@@ -76,29 +77,30 @@ export const projects: Project[] = [
     id: 'sanji-jk',
     active: true,
     category: ['DevOps'],
-    period: '2026.06 ~ 2026.07',
+    period: '2026.06 – 2026.07',
     stack: ['AWS', 'Terraform', 'GitHub Actions', 'Docker', 'Redis', 'Kafka', 'Prometheus', 'Grafana', 'Loki'],
     github: 'https://github.com/BankRupang/san-ji-jik-kyeng',
     details: '/projects/sanji-jk',
     title: '산지직경',
     desc: '실시간 B2B 농수산물 경매 플랫폼',
+    award: '내일배움캠프 최종프로젝트 대상',
     summary: '실시간 경매 트래픽과 서비스별 운영 특성을 고려한 AWS 인프라 및 배포 환경 설계',
     asis: [
       '수동 AWS 리소스 관리에 따른 dev/prod 환경 설정 차이 및 재구축 누락 가능성',
-      'ECS 10개 서비스 동시 롤링 배포 시 Fargate On-Demand 한도 초과(39 vCPU / 30 vCPU)',
+      'ECS 10개 서비스 동시 롤링 배포 시 계정의 Fargate 한도 30 vCPU 초과',
       'latest 이미지 태그 사용으로 인한 배포 버전 추적 및 즉시 롤백의 어려움',
       'Kafka·모니터링 EC2 수동 배포에 따른 서버별 운영 부담'
     ],
     challenge: [
       'Terraform 8개 모듈 분리 및 서비스 정의 Map 기반 App 9개 ECS 리소스 일괄 생성',
       '환경별 변수 주입으로 dev/prod Kafka 대수 및 인스턴스 사양 분리',
-      'ECS 10개 서비스를 4개 Wave로 분할한 순차 배포',
+      '의존성과 기동 특성에 따라 ECS 10개 서비스를 4단계로 나눈 순차 배포',
       'Commit SHA 기반 Docker 이미지 태그 및 Task Definition Revision 관리',
       'S3 + SSM Run Command 기반 Kafka 3대·모니터링 EC2 원격 배포 자동화'
     ],
     tobe: [
       'terraform apply 한 번으로 구축·destroy 이후 재현 가능한 IaC 환경 확보',
-      'Fargate 계정 한도 내 10개 ECS 서비스 안정 배포 CI/CD 파이프라인 구축',
+      '배포 중 최대 약 27.5 vCPU로 제한해 계정 한도 안에서 10개 ECS 서비스를 배포하는 CI/CD 파이프라인 구축',
       '이미지·Task Definition 단위의 배포 커밋 추적 및 즉시 롤백 구조 확보',
       'SSH 없이 SSM으로 관리하는 EC2 배포·운영 자동화'
     ],
@@ -115,7 +117,7 @@ export const projects: Project[] = [
     category: ['Backend'],
     period: '2026.05 – 2026.06',
     stack: ['Java', 'Springboot', 'PostgreSQL', 'Kafka', 'Redis'],
-    github: 'https://github.com/qkrwns1478/sparta-logistics',
+    github: 'https://github.com/swissmissed2/sparta-logistics',
     details: '/projects/sparta-logistics',
     "title": "스파르타 로지스틱스",
     "desc": "MSA 기반 B2B 물류 플랫폼",
@@ -250,7 +252,7 @@ export const projects: Project[] = [
   },
   {
     id: 'my-portfolio',
-    active: true,
+    active: false,
     category: ['Frontend'],
     period: '2025.08 – 2025.09',
     stack: ['React', 'Next.js', 'TypeScript', 'TailwindCSS', 'Zustand', 'Vercel'],
@@ -274,8 +276,8 @@ export const projects: Project[] = [
     title: 'KlickLab v1',
     desc: '클릭스트림 분석 플랫폼',
     summary: 'SDK 한 줄로 사용자 행동을 수집하고, 실시간 시각화 및 전환율 분석까지 제공하는 데이터 분석 플랫폼',
-    asis: ['모든 이벤트 로그를 단일 DB에서 조회하면서 쿼리 응답 속도가 매우 느려짐', '쓰기/읽기 작업이 동시에 이뤄지며 병목 현상이 발생함.'],
-    challenge: ['ClickHouse 기반의 컬럼형 DB 도입으로 조회 성능 개선', '시간 단위 Materialized View 설계 및 집계 테이블 구성', '읽기/쓰기 DB를 물리적으로 분리하는 CQRS 패턴 적용', '그래프 조건부 렌더링 최적화 및 필터링 로직 구현'],
+    asis: ['일·시·분 집계 테이블을 요청마다 조합하고 오늘과 과거 데이터를 같은 경로로 조회해 응답이 10초 이상 걸림', '쓰기/읽기 작업이 동시에 이뤄지며 병목 현상이 발생함.'],
+    challenge: ['ClickHouse 기반의 컬럼형 DB 도입으로 조회 성능 개선', '시간 단위 Materialized View 설계 및 집계 테이블 구성', '집계 상태 병합 쿼리 적용 및 오늘·과거 데이터 조회 경로 분리', '읽기/쓰기 DB를 물리적으로 분리하는 CQRS 패턴 적용', '그래프 조건부 렌더링 최적화 및 필터링 로직 구현'],
     tobe: ['1천만 건 기준 응답 속도 99.43% 단축', 'RPS 3,900 → 10,600 이상으로 증가 (GC 분산 전략)', '1인 쇼핑몰 유저를 위한 인사이트 대시보드 완성'],
     role: ['ClickHouse 쿼리 설계 및 실시간 집계 구조 구축', '참여도 분석 대시보드 프론트엔드에서 비동기 렌더링 최적화', '커스텀 그래프 툴팁/필터 구현'],
   },
@@ -327,7 +329,7 @@ export const projects: Project[] = [
     id: 'kiosk-version',
     active: true,
     category: ['Frontend', 'Backend'],
-    period: '2024.02',
+    period: '2024.01 – 2024.02',
     stack: ['jQuery', 'JavaScript', 'PHP', 'Spring Boot', 'Kotlin', 'MariaDB'],
     details: '/projects/kiosk-backoffice',
     title: '키오스크 버전 관리',

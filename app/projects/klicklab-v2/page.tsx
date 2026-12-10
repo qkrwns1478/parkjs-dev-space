@@ -248,8 +248,39 @@ export default function KlickLabV2Detail() {
         />
       </Section>
 
+      <Section index="05" title="실행 과정 스트리밍과 사용량 기록">
+        <CaseSteps
+          steps={[
+            {
+              kind: "problem",
+              content: (
+                <p>
+                  길게는 1분 가까이 걸리는 AI 작업이라 단계별 진행 상황을 화면에 보여 줘야 했습니다. 하지만 브라우저의
+                  EventSource는 POST 요청과 인증 헤더를 지원하지 않습니다.
+                </p>
+              ),
+            },
+            {
+              kind: "solution",
+              content: (
+                <>
+                  <p>
+                    실행 요청의 응답을 SSE 스트림으로 만들어 단계마다 이벤트를 전송하고, 화면에서는 fetch로 응답 본문을
+                    스트림으로 읽어 처리했습니다.
+                  </p>
+                  <p>
+                    실행 기록은 저장해 다시 조회할 수 있게 하고, 실행마다 토큰과 지연 시간, 비용을 기록해 AI 기능의
+                    이용량을 확인할 수 있게 했습니다.
+                  </p>
+                </>
+              ),
+            },
+          ]}
+        />
+      </Section>
+
       <Section
-        index="05"
+        index="06"
         title="평가 자동화와 서버 구조 결정"
         lead="프롬프트, RAG, 예산을 바꿀 때마다 같은 기준으로 비교할 수 있도록 평가셋을 만들고, 비용이 드는 LLM 회귀 평가는 GitHub Actions 수동 실행으로 분리했습니다."
       >

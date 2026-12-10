@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import Button from "./components/Button";
+import { AwardMark } from "./components/Detail";
 import TechTag, { TechTagList } from "./components/TechTag";
 import { projects, type Project } from "@/data/projects";
 import { site } from "@/data/site";
@@ -28,12 +29,6 @@ const techStacks = [
 
 const featuredIds = ["sanji-jk", "klicklab-v2", "sparta-logistics", "klicklab"];
 
-const facts = [
-  { label: "교육", value: "SSAFY 16기 Java 전공 (진행 중)" },
-  { label: "수료", value: "내일배움캠프 Java 단기심화 7기 · 크래프톤 정글 8기" },
-  { label: "학력", value: "경북대학교 전자공학부" },
-];
-
 const links = [
   {
     href: site.github,
@@ -54,7 +49,7 @@ function hasImage(id: string) {
 }
 
 function FeaturedCard({ project, wide }: { project: Project; wide: boolean }) {
-  const { id, title, desc, summary, period, stack = [], details } = project;
+  const { id, title, desc, award, summary, period, stack = [], details } = project;
   const image = hasImage(id);
 
   return (
@@ -74,7 +69,10 @@ function FeaturedCard({ project, wide }: { project: Project; wide: boolean }) {
         </div>
       )}
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-        <p className="font-mono text-xs text-accent">{period}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="font-mono text-xs text-accent">{period}</p>
+          {award && <AwardMark award={award} />}
+        </div>
         <div>
           <h3 className="text-lg font-semibold text-fg">{title}</h3>
           {desc && <p className="mt-0.5 text-sm text-fg-muted">{desc}</p>}
@@ -96,7 +94,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       {/* Hero */}
-      <section className="rise grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end">
+      <section className="rise py-16 sm:py-24">
         <div className="max-w-2xl">
           <p className="font-mono text-sm text-accent">Backend Developer</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-fg text-balance sm:text-5xl">
@@ -115,15 +113,6 @@ export default function Home() {
             </Button>
           </div>
         </div>
-
-        <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 lg:w-80 lg:grid-cols-1">
-          {facts.map((f) => (
-            <div key={f.label} className="bg-surface px-5 py-4">
-              <dt className="font-mono text-xs text-fg-subtle">{f.label}</dt>
-              <dd className="mt-1 text-sm font-medium text-fg">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* Featured projects */}
