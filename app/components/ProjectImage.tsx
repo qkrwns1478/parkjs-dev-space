@@ -1,40 +1,51 @@
-'use client';
-import Image from 'next/image';
-import { useState } from 'react';
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import { Maximize2 } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 interface ProjectImageProps {
   projectId: string;
   projectTitle: string;
   onClick: (imageUrl: string) => void;
+  className?: string;
 }
 
-const ProjectImage = ({ projectId, projectTitle, onClick }: ProjectImageProps) => {
-  const [imageVisible, setImageVisible] = useState(true);
+/** Project thumbnail. Opens the lightbox on click; renders nothing if the image is missing. */
+export default function ProjectImage({ projectId, projectTitle, onClick, className = "" }: ProjectImageProps) {
+  const [visible, setVisible] = useState(true);
   const imageUrl = `/images/projects/${projectId}.webp`;
 
-  const handleError = () => {
-    setImageVisible(false);
-  };
-
-  if (!imageVisible) {
-    return null;
-  }
+  if (!visible) return null;
 
   return (
-    <div className="flex-grow-0 flex-shrink-0 md:basis-1/3 flex items-center justify-center md:mt-auto">
+    <button
+      type="button"
+      onClick={() => onClick(imageUrl)}
+      aria-label={`${projectTitle} 이미지 크게 보기`}
+      className={twMerge(
+        "group/img relative block aspect-video w-full shrink-0 cursor-pointer overflow-hidden rounded-xl border border-line bg-surface-2 transition-colors hover:border-line-strong",
+        className
+      )}
+    >
       <Image
+        ref={(img) => {
+          // Catches load errors that fired before hydration attached onError.
+          if (img?.complete && img.naturalWidth === 0) setVisible(false);
+        }}
         src={imageUrl}
-        alt={`${projectTitle} screenshot`}
-        onClick={() => onClick(imageUrl)}
-        onError={handleError}
-        width={0}
-        height={0}
+        alt=""
+        fill
         sizes="(max-width: 768px) 100vw, 33vw"
-        style={{ width: '100%', height: 'auto' }}
-        className="rounded-lg shadow-lg cursor-pointer object-cover transition-transform duration-300 hover:scale-105"
+        onError={() => setVisible(false)}
+        className="object-cover"
       />
-    </div>
+      <span
+        aria-hidden
+        className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-md bg-bg/80 text-fg-muted backdrop-blur-sm transition-colors group-hover/img:text-fg"
+      >
+        <Maximize2 className="h-4 w-4" />
+      </span>
+    </button>
   );
-};
-
-export default ProjectImage;
+}

@@ -1,10 +1,10 @@
 import { 
   // Frontend
-  SiReact, SiVuedotjs, SiJquery,
+  SiReact, SiVuedotjs, SiJquery, SiBootstrap,
   // Languages
-  SiOpenjdk, SiJavascript, SiTypescript, SiPython, SiC, SiRuby, SiPhp,
+  SiOpenjdk, SiJavascript, SiTypescript, SiPython, SiC, SiCplusplus, SiRuby, SiPhp,
   // Backend
-  SiNextdotjs, SiNodedotjs, SiFlask, SiSpring, SiSpringboot,
+  SiNextdotjs, SiNodedotjs, SiExpress, SiFlask, SiSpring, SiSpringboot,
   // CSS
   SiTailwindcss, SiFramer,
   // Databases
@@ -26,6 +26,7 @@ export const techIconMap: Record<string, IconComponent> = {
   'Vue.js': SiVuedotjs,
   'Next.js': SiNextdotjs,
   'jQuery': SiJquery,
+  'Bootstrap': SiBootstrap,
   
   // Languages
   'Java': SiOpenjdk,
@@ -33,14 +34,17 @@ export const techIconMap: Record<string, IconComponent> = {
   'TypeScript': SiTypescript,
   'Python': SiPython,
   'C': SiC,
+  'C++': SiCplusplus,
   'Ruby': SiRuby,
   'PHP': SiPhp,
   
   // Backend Frameworks
   'Node.js': SiNodedotjs,
+  'Express': SiExpress,
   'Flask': SiFlask,
   'Spring': SiSpring,
   'Springboot': SiSpringboot,
+  'Spring Boot': SiSpringboot,
   
   // CSS
   'TailwindCSS': SiTailwindcss,
@@ -60,6 +64,7 @@ export const techIconMap: Record<string, IconComponent> = {
 
   // Cloud & DevOps
   'AWS': FaAws,
+  'AWS EC2': FaAws,
   'Terraform': SiTerraform,
   'GitHub Actions': SiGithubactions,
   'Docker': FaDocker,

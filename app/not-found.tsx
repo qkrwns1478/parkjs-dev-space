@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import NotFoundView from "./components/NotFoundView";
 
 export default function NotFound() {
-  redirect("/error");
+  return <NotFoundView />;
 }

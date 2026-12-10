@@ -1,8 +1,18 @@
-"use client";
+import {
+  BackLink,
+  Block,
+  Bullets,
+  DetailHeader,
+  DetailShell,
+  MetaGrid,
+  Section,
+  Stat,
+  StatGrid,
+} from "../../components/Detail";
+import Figure from "../../components/Figure";
+import { TechTagList } from "../../components/TechTag";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import Button from "../../components/Button";
+export const metadata = { title: "산지직경" };
 
 const stacks = [
   "AWS",
@@ -57,141 +67,79 @@ const contributions = [
 ];
 
 export default function SanjiJKDetail() {
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => setIsHydrated(true), []);
-
-  if (!isHydrated) return null;
-
-  const contributionList = contributions;
-
   return (
-    <div className="p-6">
-      <section className="mx-auto max-w-6xl space-y-10 py-10">
-        <div>
-          <Button href="/projects">
-            ← 프로젝트 목록으로 돌아가기
-          </Button>
-        </div>
-
-        <header className="space-y-5">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="text-4xl font-bold text-slate-200">
-                산지직경
-              </h2>
-            </div>
-            <div className="flex flex-col-reverse gap-2 text-sm sm:items-end">
-              <a
-                href="https://github.com/BankRupang/san-ji-jik-kyeng"
-                className="text-slate-200 underline underline-offset-4 transition-colors hover:text-white"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub 저장소 ↗
-              </a>
-              <code className="text-slate-400">2026.06 ~ 2026.07</code>
-            </div>
-          </div>
-          <p className="max-w-4xl leading-7 text-slate-300">
-            실시간 경매 트래픽과 서비스별 운영 특성을 고려해 AWS 인프라와 배포 환경을 설계했습니다. 반복 가능한 IaC, 계정 한도를 고려한 단계적 배포, 커밋 단위 추적과 롤백, 통합 모니터링을 중심으로 운영 기반을 구축했습니다.
-          </p>
-        </header>
-
-        <div className="grid grid-cols-1 gap-5 rounded-xl border border-white/10 bg-white/[0.03] p-5 sm:grid-cols-2">
-          <div>
-            <p className="mb-1 text-xs tracking-widest text-slate-500 uppercase">
-              담당
-            </p>
-            <p className="text-sm text-slate-300">
-              DevOps · AWS 인프라 및 배포 환경 설계
-            </p>
-          </div>
-          <div>
-            <p className="mb-2 text-xs tracking-widest text-slate-500 uppercase">
-              기술 스택
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {stacks.map((tech) => (
-                <span key={tech} className="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-xs text-slate-300">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold text-slate-200">
-            ▶ 프로젝트 개요
-          </h3>
-          <ul className="mt-3 list-disc space-y-2 pl-6 leading-7 text-slate-300 marker:text-slate-500">
-            <li>
-              10개의 Spring 서비스를 중심으로 Kafka, Redis, 모니터링 도구를 포함한 22개 컨테이너가 동작하는 실시간 B2B 농수산물 경매 플랫폼입니다.
-            </li>
-            <li>
-              CCU 1만~2만, 단일 경매 500~1,000 TPS를 기준으로 인프라를 설계하고 개발·운영 환경을 분리했습니다.
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold text-slate-200">
-            ▶ 개인 기여
-          </h3>
-          <p className="mt-2 text-sm text-slate-400">
-            인프라를 반복 가능하게 만들고 배포와 운영 과정의 수동 작업 및 위험 요소를 줄이는 역할을 담당했습니다.
-          </p>
-          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {contributionList.map((contribution, index) => (
-              <article key={contribution.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <div className="mb-4 flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-xs font-semibold text-slate-500">0{index + 1}</span>
-                    <h4 className="mt-1 text-lg font-semibold text-slate-200">{contribution.title}</h4>
-                  </div>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-slate-300">
-                    {contribution.label}
-                  </span>
-                </div>
-                <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300 marker:text-slate-500">
-                  {contribution.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <Architecture
-          title="로컬 아키텍처"
-          description="22개 서비스를 통합한 Docker Compose 기반 로컬 개발 환경"
-          src="/images/sanji-jk/dev.webp"
-          alt="산지직경 로컬 개발 아키텍처"
-        />
-        <Architecture
-          title="운영 아키텍처"
-          description="ECS Fargate 애플리케이션과 EC2 기반 Kafka·모니터링을 분리한 AWS 운영 환경"
-          src="/images/sanji-jk/prod.webp"
-          alt="산지직경 AWS 운영 아키텍처"
-        />
-      </section>
-    </div>
-  );
-}
-
-function Architecture({ title, description, src, alt }: { title: string; description: string; src: string; alt: string }) {
-  return (
-    <div>
-      <h3 className="text-xl font-semibold text-slate-200">▶ {title}</h3>
-      <p className="mt-2 text-sm text-slate-400">{description}</p>
-      <Image
-        src={src}
-        alt={alt}
-        width={1600}
-        height={900}
-        sizes="(max-width: 1152px) 100vw, 1152px"
-        className="mt-4 h-auto w-full rounded-lg border border-white/10"
+    <DetailShell>
+      <BackLink />
+      <DetailHeader
+        title="산지직경"
+        subtitle="실시간 B2B 농수산물 경매 플랫폼"
+        period="2026.06 ~ 2026.07"
+        summary="실시간 경매 트래픽과 서비스별 운영 특성을 고려해 AWS 인프라와 배포 환경을 설계했습니다. 반복 가능한 IaC, 계정 한도를 고려한 단계적 배포, 커밋 단위 추적과 롤백, 통합 모니터링을 중심으로 운영 기반을 구축했습니다."
+        links={[{ href: "https://github.com/BankRupang/san-ji-jik-kyeng", label: "GitHub 저장소" }]}
       />
-    </div>
+
+      <div className="mt-10">
+        <MetaGrid
+          items={[
+            { label: "담당", value: "DevOps · AWS 인프라 및 배포 환경 설계" },
+            { label: "기술 스택", value: <TechTagList size="sm" items={stacks} /> },
+          ]}
+        />
+      </div>
+
+      <div className="mt-6">
+        <StatGrid>
+          <Stat value="8개" label="Terraform 모듈로 전체 AWS 인프라 코드화" />
+          <Stat value="4개 Wave" label="10개 서비스 순차 배포" />
+          <Stat value="22개" label="Docker Compose로 통합한 서비스" />
+        </StatGrid>
+      </div>
+
+      <Section index="01" title="프로젝트 개요">
+        <Bullets
+          items={[
+            "10개의 Spring 서비스를 중심으로 Kafka, Redis, 모니터링 도구를 포함한 22개 컨테이너가 동작하는 실시간 B2B 농수산물 경매 플랫폼입니다.",
+            "CCU 1만~2만, 단일 경매 500~1,000 TPS를 기준으로 인프라를 설계하고 개발·운영 환경을 분리했습니다.",
+          ]}
+        />
+      </Section>
+
+      <Section
+        index="02"
+        title="개인 기여"
+        lead="인프라를 반복 가능하게 만들고 배포와 운영 과정의 수동 작업 및 위험 요소를 줄이는 역할을 담당했습니다."
+      >
+        {contributions.map((c) => (
+          <Block
+            key={c.label}
+            title={
+              <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                {c.title}
+                <span className="font-mono text-xs font-normal text-fg-subtle">{c.label}</span>
+              </span>
+            }
+          >
+            <Bullets items={c.items} />
+          </Block>
+        ))}
+      </Section>
+
+      <Section index="03" title="아키텍처">
+        <Block title="로컬 아키텍처">
+          <Figure
+            src="/images/sanji-jk/dev.webp"
+            alt="산지직경 로컬 개발 아키텍처"
+            caption="22개 서비스를 통합한 Docker Compose 기반 로컬 개발 환경"
+          />
+        </Block>
+        <Block title="운영 아키텍처">
+          <Figure
+            src="/images/sanji-jk/prod.webp"
+            alt="산지직경 AWS 운영 아키텍처"
+            caption="ECS Fargate 애플리케이션과 EC2 기반 Kafka·모니터링을 분리한 AWS 운영 환경"
+          />
+        </Block>
+      </Section>
+    </DetailShell>
   );
 }

@@ -2,16 +2,28 @@ import { ButtonHTMLAttributes, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import Link from "next/link";
 
+type Variant = "primary" | "secondary" | "ghost";
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   href?: string;
+  external?: boolean;
+  variant?: Variant;
   className?: string;
   loading?: boolean;
 }
 
+const variants: Record<Variant, string> = {
+  primary: "bg-accent text-on-accent hover:bg-accent/90",
+  secondary: "border border-line-strong text-fg hover:border-fg-subtle hover:bg-surface-2",
+  ghost: "text-fg-muted hover:text-fg hover:bg-surface-2",
+};
+
 export default function Button({
   children,
   href,
+  external = false,
+  variant = "secondary",
   className = "",
   loading = false,
   disabled,
@@ -19,46 +31,41 @@ export default function Button({
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
-  const baseClass = twMerge(`
-    relative overflow-hidden group
-    w-auto px-4 py-2
-    border border-white/20 rounded
-    transition-all duration-200
-    cursor-pointer
-    ${loading
-      ? "bg-white/15 text-white"
-      : "text-slate-200 hover:shadow-[0_0_12px_2px_rgba(200,220,255,0.12)]"
-    }
-    ${isDisabled ? "bg-white/10 cursor-not-allowed opacity-50" : ""}
-    ${className}
-  `);
-
-  const backgroundSpan = !loading && (
-    <span
-      className={`
-        absolute inset-0 z-0
-        bg-gradient-to-r from-white/10 to-white/5
-        transform scale-x-0 origin-left
-        transition-transform duration-300 ease-out
-        group-hover:scale-x-100
-      `}
-    />
+  const classes = twMerge(
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium",
+    "transition-colors duration-150 cursor-pointer",
+    "disabled:cursor-not-allowed disabled:opacity-50",
+    variants[variant],
+    className
   );
 
   const content = loading ? (
-    <span className="animate-spin inline-block w-5 h-5 border-[3px] border-white/60 border-t-transparent rounded-full" />
+    <span
+      aria-hidden
+      className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+    />
   ) : (
-    <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-      {children}
-    </span>
+    children
   );
 
-  const button = (
-    <button className={baseClass} disabled={isDisabled} {...props}>
-      {backgroundSpan}
+  if (href) {
+    if (external) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+          {content}
+        </a>
+      );
+    }
+    return (
+      <Link href={href} className={classes}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button className={classes} disabled={isDisabled} aria-busy={loading || undefined} {...props}>
       {content}
     </button>
   );
-
-  return href ? <Link href={href}>{button}</Link> : button;
 }
