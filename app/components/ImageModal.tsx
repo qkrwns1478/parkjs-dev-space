@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -13,6 +14,12 @@ interface ImageModalProps {
 export default function ImageModal({ src, alt = "", onClose }: ImageModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
+  // Portal target exists only on the client; a transformed ancestor would otherwise trap `position: fixed`.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     if (!src) return;
@@ -36,7 +43,9 @@ export default function ImageModal({ src, alt = "", onClose }: ImageModalProps) 
     };
   }, [src, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {src && (
         <motion.div
@@ -79,6 +88,7 @@ export default function ImageModal({ src, alt = "", onClose }: ImageModalProps) 
           </button>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
