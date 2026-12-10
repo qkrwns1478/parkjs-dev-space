@@ -2,13 +2,13 @@ import {
   // Frontend
   SiReact, SiVuedotjs, SiJquery, SiBootstrap,
   // Languages
-  SiOpenjdk, SiJavascript, SiTypescript, SiPython, SiC, SiCplusplus, SiRuby, SiPhp,
+  SiOpenjdk, SiJavascript, SiTypescript, SiPython, SiC, SiCplusplus, SiRuby, SiPhp, SiKotlin,
   // Backend
   SiNextdotjs, SiNodedotjs, SiExpress, SiFlask, SiSpring, SiSpringboot,
   // CSS
   SiTailwindcss, SiFramer,
   // Databases
-  SiMongodb, SiMysql, SiPostgresql, SiClickhouse, SiPrisma, SiRedis,
+  SiMongodb, SiMysql, SiMariadb, SiPostgresql, SiClickhouse, SiPrisma, SiRedis,
   // Cloud/DevOps
   SiVercel, SiApachekafka, SiTerraform, SiPrometheus, SiGrafana, SiGithubactions,
   // Build Tools
@@ -39,6 +39,7 @@ export const techIconMap: Record<string, IconComponent> = {
   'C++': SiCplusplus,
   'Ruby': SiRuby,
   'PHP': SiPhp,
+  'Kotlin': SiKotlin,
   
   // Backend Frameworks
   'Node.js': SiNodedotjs,
@@ -55,6 +56,7 @@ export const techIconMap: Record<string, IconComponent> = {
   // Databases
   'MongoDB': SiMongodb,
   'MySQL': SiMysql,
+  'MariaDB': SiMariadb,
   'PostgreSQL': SiPostgresql,
   'ClickHouse': SiClickhouse,
   'Prisma': SiPrisma,
