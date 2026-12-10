@@ -13,14 +13,14 @@ import {
 } from "../../components/Detail";
 import { TechTagList } from "../../components/TechTag";
 
-export const metadata = { title: "KlickLab" };
+export const metadata = { title: "KlickLab v1" };
 
 export default function KlickLabDetail() {
   return (
     <DetailShell>
       <BackLink />
       <DetailHeader
-        title="KlickLab"
+        title="KlickLab v1"
         subtitle="클릭스트림 분석 플랫폼"
         period="2025.06 - 2025.07"
         summary="클릭스트림 기반 실시간 데이터 수집 및 분석 플랫폼 개발 - 이벤트 수집 SDK, 쿼리 병목 개선, 고가용 시스템 설계"

@@ -10,66 +10,95 @@ export const metadata: Metadata = { title: "About" };
 const timeline = [
   {
     kind: "Education",
-    period: "2025.03 - 2025.07",
-    title: "크래프톤 정글 8기 수료",
+    period: "2026.07 - 진행 중",
+    title: "SSAFY 16기 Java 전공",
+    details: ["AI 모델의 원리와 구조, 학습 방법, AI를 활용한 서비스 개발 등 AI 분야 전반에 대한 이해를 쌓고 있습니다."],
+  },
+  {
+    kind: "Education",
+    period: "2026.04 - 2026.07",
+    title: "내일배움캠프 Java 단기심화과정 7기 수료",
     details: [
-      "OS(PintOS), 네트워크, 자료구조, 알고리즘 등 CS 기반 집중 교육",
-      "실전 프로젝트를 통해 백엔드/풀스택 실무 경험",
+      "MSA 구조와 데이터 흐름을 설계하고, 서비스를 배포하면서 대용량 트래픽과 장애 같은 운영 문제를 해결했습니다.",
     ],
   },
   {
-    kind: "Experience",
-    period: "2024.01 - 2024.02",
-    title: "moki | 키오스크 버전 관리 웹 백오피스 개발 (현장실습)",
+    kind: "Education",
+    period: "2025.03 - 2025.07",
+    title: "크래프톤 정글 8기 수료",
     details: [
-      "전국 사업지 단말기별 APK 버전 현황 조회 / 배포 기능 구현",
-      "관리자 권한, 업데이트 로그 추적 등 백오피스 실무 경험",
+      "자료구조와 알고리즘, 운영체제, 네트워크, 시스템 프로그래밍을 C와 Python으로 직접 구현하며 컴퓨터가 동작하는 원리를 학습했습니다.",
     ],
   },
   {
     kind: "Education",
     period: "2019.03 - 2025.08",
     title: "경북대학교 전자공학부 학사",
-    details: ["임베디드 시스템, MCU 제어 등 하드웨어 기반 실험 수행"],
+    details: [
+      "학점 3.58 / 4.3",
+      "마이크로프로세서 설계실험: STM32 기반 PWM 속도 제어 선풍기를 C로 개발해 A+ 평가를 받았습니다.",
+    ],
+  },
+  {
+    kind: "Experience",
+    period: "2024.01 - 2024.02",
+    title: "모키(moki) 현장실습 인턴",
+    details: [
+      "실제 상용 키오스크 단말기와 연동되는 버전 관리 백오피스 웹 애플리케이션의 프론트엔드와 백엔드를 모두 맡아 개발했습니다.",
+      "웹 개발 경험이 거의 없는 상태에서 필요한 기술을 익혀 적용하고, 기능마다 팀장님께 확인받아 4주 안에 완성했습니다.",
+    ],
+  },
+  {
+    kind: "Military",
+    period: "2020.12 - 2022.06",
+    title: "카투사 병장 만기전역",
+    details: [],
   },
 ];
 
 const techStack = [
-  { label: "Languages", items: ["C", "C++", "Python", "JavaScript", "TypeScript", "Java", "Ruby", "PHP"] },
+  { label: "Languages", items: ["Java", "Python", "TypeScript", "JavaScript", "C"] },
+  { label: "Backend", items: ["Spring Boot", "JPA", "FastAPI", "Node.js", "Express"] },
+  { label: "Frontend", items: ["React"] },
+  { label: "AI", items: ["OpenAI", "Ollama", "LangGraph", "MCP", "Langfuse"] },
+  { label: "Data", items: ["PostgreSQL", "ClickHouse", "Redis", "Kafka"] },
   {
-    label: "Frontend",
-    items: ["React", "Vite", "Next.js", "Vue.js", "jQuery", "Zustand", "Bootstrap", "TailwindCSS"],
+    label: "Infra & Observability",
+    items: ["AWS", "Docker", "Terraform", "GitHub Actions", "Prometheus", "Grafana", "Loki"],
+  },
+];
+
+const aiWorkflow = [
+  {
+    title: "Multi-Agent Workflow",
+    body: "계획, 구현, 코드 리뷰, 테스트, 문서화를 독립된 AI Agent에 나누어 맡기고, 한 단계의 결과물을 다른 Agent가 검증합니다.",
   },
   {
-    label: "Backend & Database",
-    items: [
-      "Node.js",
-      "Express",
-      "Spring Boot",
-      "Flask",
-      "Jinja",
-      "Kafka",
-      "MongoDB",
-      "MySQL",
-      "PostgreSQL",
-      "ClickHouse",
-    ],
+    title: "Review & Test Loop",
+    body: "git diff 기반 코드 리뷰와 테스트 Agent의 검증 결과를 구현 Agent가 반영하고, 그 내용을 작업 로그에 기록합니다.",
   },
-  { label: "DevOps", items: ["AWS EC2", "Vercel", "Gradle"] },
+  {
+    title: "Quality Gate",
+    body: "구현 후 문서와 작업 로그가 갱신되지 않으면 Task를 완료할 수 없도록 Hook을 구성해, 코드와 문서가 어긋나지 않게 유지합니다.",
+  },
+  {
+    title: "Human-in-the-loop",
+    body: "브랜치 생성, 커밋, Issue와 PR 생성 같은 실제 Git 작업은 직접 수행해 저장소에 반영되는 최종 변경을 통제합니다.",
+  },
 ];
 
 const values = [
   {
-    title: "시스템을 이해하며 개발하는 사람",
-    body: "단순 구현을 넘어, 데이터 흐름과 병목을 이해하고 최적화하는 데에 관심이 많습니다.",
+    title: "실패 경로부터 정하는 개발자",
+    body: "분산 환경에서는 이벤트가 중복되거나 늦게 도착하고, 중간 단계가 실패하는 일이 반드시 생깁니다. 구현에 앞서 실패한 단계마다 데이터를 어떤 상태로 남길지 먼저 정하고, 그 기준을 통합 테스트로 검증합니다.",
   },
   {
-    title: "실행력 있는 문제 해결자",
-    body: "아무도 맡지 않으려는 어려운 문제일수록 직접 해결하려고 합니다. 빠르게 실험하고 고치며 정답을 찾아가는 과정이 즐겁습니다.",
+    title: "운영까지 설계하는 개발자",
+    body: "코드가 정상이어도 자원 한도나 시간대 설정 때문에 서비스가 동작하지 않을 수 있습니다. 배포 순서와 버전 추적, 재구축 절차까지 직접 설계하고 문서로 남기는 것을 개발의 일부로 여깁니다.",
   },
   {
-    title: "성장에 진심인 동료",
-    body: "협업은 내 성장의 가속기라고 생각합니다. 코드 리뷰, 역할 분담, 팀 기획까지 모두 적극적으로 참여해왔습니다.",
+    title: "수치로 판단하는 개발자",
+    body: "개선 작업에서는 지표를 먼저 정하고, 효과와 함께 지연이나 비용 같은 부작용까지 측정한 뒤 적용 여부를 결정합니다. AI 도구가 만든 결과도 테스트와 평가셋으로 직접 검증합니다.",
   },
 ];
 
@@ -82,18 +111,18 @@ export default function About() {
       <header className="max-w-3xl">
         <p className="font-mono text-xs text-accent">About</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-balance text-fg sm:text-5xl">
-          문제를 구조화하고, 끝까지 해결하는 개발자
+          실패하는 경우와 운영 환경까지 확인하는 백엔드 개발자
         </h1>
         <div className="mt-8 space-y-4 leading-7 text-pretty text-fg-muted">
           <p>
-            저는 반도체에 관심이 있어 전자공학을 전공으로 선택했지만, 1학년 때 처음 접한 C언어 프로그래밍 수업을
-            계기로 제 진로가 바뀌기 시작했습니다. 문제를 코드로 해결해나가는 과정이 너무 재미있었고, 이후에는
-            임베디드 실험, 백오피스 개발, 실시간 대시보드 프로젝트까지 다양한 환경에서 개발을 경험하며 점점 더
-            개발자의 길을 확신하게 되었습니다.
+            저는 기능이 동작하는 데서 멈추지 않고, 실패하는 경우와 운영 환경까지 확인하는 백엔드 개발자입니다. 분산
+            환경에서 이벤트가 중복되거나 늦게 도착하고 중간 단계가 실패하는 상황을 전제로, 구현에 앞서 실패한 단계마다
+            데이터를 어떤 상태로 남길지 먼저 정하고 그 기준을 통합 테스트로 검증해 왔습니다.
           </p>
           <p>
-            CS 기초를 탄탄히 다지기 위해 크래프톤 정글에서 운영체제, 알고리즘, 네트워크 등 전산학 기반을 집중적으로
-            학습했고, 지금은 기술을 넘어 문제를 해결하는 구조를 설계하는 개발자를 목표로 성장하고 있습니다.
+            개선 작업에서는 지표를 먼저 정하고, 바꾼 뒤에는 효과와 함께 지연이나 비용 같은 부작용까지 측정한 뒤 적용
+            여부를 결정합니다. 기대와 다른 수치가 나오면 원인을 끝까지 추적하고, AI 도구가 만든 결과도 테스트와 평가셋으로
+            직접 검증합니다.
           </p>
         </div>
       </header>
@@ -152,7 +181,7 @@ export default function About() {
                 />
                 <p className="font-mono text-xs text-fg-subtle">{t.kind}</p>
                 <h3 className="mt-1 text-lg font-semibold text-fg">{t.title}</h3>
-                <Bullets items={t.details} className="mt-3" />
+                {t.details.length > 0 && <Bullets items={t.details} className="mt-3" />}
               </div>
             </li>
           ))}
@@ -170,7 +199,22 @@ export default function About() {
         </div>
       </Section>
 
-      <Section index="04" title="이런 개발자가 되고 싶어요">
+      <Section
+        index="04"
+        title="AI-Assisted Development"
+        lead="AI에게 맡기되, 결과는 직접 검증하고 기록으로 남깁니다."
+      >
+        <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          {aiWorkflow.map((w) => (
+            <div key={w.title} className="bg-surface p-6">
+              <dt className="font-mono text-xs text-accent">{w.title}</dt>
+              <dd className="mt-3 leading-7 text-pretty text-fg-muted">{w.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section index="05" title="이런 개발자가 되고 싶어요">
         <ul className="grid gap-3 lg:grid-cols-3">
           {values.map((v, i) => (
             <li key={v.title} className="rounded-xl border border-line bg-surface p-6">

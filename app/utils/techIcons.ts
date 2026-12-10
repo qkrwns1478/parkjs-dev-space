@@ -12,7 +12,9 @@ import {
   // Cloud/DevOps
   SiVercel, SiApachekafka, SiTerraform, SiPrometheus, SiGrafana, SiGithubactions,
   // Build Tools
-  SiGradle, SiVite
+  SiGradle, SiVite,
+  // AI & Python
+  SiFastapi, SiLangchain, SiOllama, SiModelcontextprotocol, SiSqlite, SiHibernate
 } from 'react-icons/si';
 import { RiOpenaiFill, RiSupabaseFill } from "react-icons/ri";
 
@@ -58,9 +60,16 @@ export const techIconMap: Record<string, IconComponent> = {
   'Prisma': SiPrisma,
   'Supabase': RiSupabaseFill,
   'Redis': SiRedis,
-  
+  'SQLite': SiSqlite,
+  'JPA': SiHibernate,
+  'FastAPI': SiFastapi,
+
   // AI
   'OpenAI': RiOpenaiFill,
+  'Ollama': SiOllama,
+  'LangGraph': SiLangchain,
+  'MCP': SiModelcontextprotocol,
+  'Langfuse': FaCode,
 
   // Cloud & DevOps
   'AWS': FaAws,

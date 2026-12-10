@@ -19,6 +19,60 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'klicklab-v2',
+    active: true,
+    category: ['Backend', 'AI'],
+    period: '2026.11 ~ 2026.12',
+    stack: ['Spring Boot', 'PostgreSQL', 'Python', 'FastAPI', 'MCP', 'React', 'TypeScript', 'OpenAI', 'Ollama', 'Langfuse', 'GitHub Actions'],
+    github: 'https://github.com/qkrwns1478/KlickLab/tree/release/2.1.0',
+    details: '/projects/klicklab-v2',
+    title: 'KlickLab v2',
+    desc: 'AI 데이터 분석 기능을 추가한 클릭스트림 분석 플랫폼',
+    summary: '운영자의 자연어 질문을 SQL로 조회·검증하고, 실행된 SQL에만 근거를 둔 분석 결과를 돌려주는 AI 분석 에이전트와 외부 AI 클라이언트용 MCP 서버',
+    asis: [
+      'LLM이 조회하지 않은 수치로 결론을 내면 운영자가 틀린 분석을 근거로 판단할 위험',
+      '질문 분류 정확도를 58.3% → 83.3%로 올려도 원인 분석 통과율은 평균 66.7%에 정체',
+      'SQL 안에서 RLS 기준값을 바꾸면 다른 테넌트 데이터 33,714행이 조회되는 우회 경로'
+    ],
+    challenge: [
+      '주장마다 근거 SQL 실행 단계 ID를 받아 서버에서 검증, 근거 없는 주장은 최대 2회 재요청 후 제외',
+      '원인 분석 질문에만 관점 전환 절차와 이른 제출 되돌림 적용, 공급자별 입력 토큰 상한 분리',
+      '추측 불가능한 테넌트 토큰 기반 RLS + sqlglot 정적 검증 + 실행 시간·실행 계획 비용 검사',
+      '분석 에이전트와 같은 안전 경로를 거치는 MCP 서버(탐색 Tool 3개, 정형 지표 Tool 7개) 구현'
+    ],
+    tobe: [
+      '원인 분석 통과율 3회 모두 83.3% 달성 (지연·토큰 약 2배 증가를 확인해 원인 분석 질문에만 적용)',
+      '안전성 평가 22문항을 guard·DB 계층·에이전트 전체에서 모두 차단',
+      'MCP 정형 지표 Tool 회귀 테스트 38개가 대시보드 API 응답과 모두 일치',
+      '외부 LLM 한도 초과 시 로컬 모델 폴백으로 실행 완주율 37/44 → 44/44'
+    ],
+    role: [
+      '6명 팀 프로젝트를 포크해 백엔드를 Node.js에서 Spring Boot·PostgreSQL로 전환하고 Python 에이전트 서버 추가',
+      '기획·화면·API·에이전트 서버·MCP 서버·평가·릴리스 전체 담당',
+      '조회·비교 44문항, 원인 분석 12문항, 안전성 22문항 평가셋 구축 및 GitHub Actions 회귀 평가 분리'
+    ]
+  },
+  {
+    id: 'price-adjust-planner',
+    active: true,
+    category: ['Backend', 'AI'],
+    period: '2026.11',
+    stack: ['Python', 'FastAPI', 'LangGraph', 'OpenAI', 'SQLite'],
+    github: 'https://github.com/qkrwns1478/price-adjust-planner',
+    title: '단가조정 플래너',
+    desc: 'LLM Agent 기반 납품단가 조정 협의 플래너',
+    summary: 'LLM이 세운 Tool 호출 계획을 코드로 검증하는 납품단가 조정 협의 에이전트',
+    challenge: [
+      'LLM이 세운 Tool 호출 계획을 코드로 검증해 불필요한 호출은 빼고 누락된 근거 조회는 추가',
+      'Planner와 Worker를 분리해 Worker가 검색어를 수정하도록 구성'
+    ],
+    tobe: [
+      '품목명 불일치로 판단하지 못하던 요청을 판정까지 연결',
+      '비교 실행으로 정상 경로의 동작이 바뀌지 않았음을 확인'
+    ],
+    role: ['에이전트 설계, Tool 구현, 비교 실행 검증까지 1인 개발']
+  },
+  {
     id: 'sanji-jk',
     active: true,
     category: ['DevOps'],
@@ -217,7 +271,7 @@ export const projects: Project[] = [
     github: 'https://github.com/Eatventory/KlickLab',
     video: 'https://www.youtube.com/watch?v=j3gBUdQbYz4',
     details: '/projects/klicklab',
-    title: 'KlickLab',
+    title: 'KlickLab v1',
     desc: '클릭스트림 분석 플랫폼',
     summary: 'SDK 한 줄로 사용자 행동을 수집하고, 실시간 시각화 및 전환율 분석까지 제공하는 데이터 분석 플랫폼',
     asis: ['모든 이벤트 로그를 단일 DB에서 조회하면서 쿼리 응답 속도가 매우 느려짐', '쓰기/읽기 작업이 동시에 이뤄지며 병목 현상이 발생함.'],
