@@ -1,201 +1,230 @@
-"use client";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { FaGithub, FaBookOpen } from "react-icons/fa";
+import type { Metadata } from "next";
+import { FileText } from "lucide-react";
 import Button from "../components/Button";
-import { useSettingsStore } from '../store/settingsStore';
+import { TechTagList } from "../components/TechTag";
+import { Bullets, MetaGrid, Section } from "../components/Detail";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = { title: "About" };
+
+const timeline = [
+  {
+    kind: "Education",
+    period: "2026.07 - 진행 중",
+    title: "SSAFY 16기 Java 전공",
+    details: ["AI 모델의 원리와 구조, 학습 방법, AI를 활용한 서비스 개발 등 AI 분야 전반에 대한 이해를 쌓고 있습니다."],
+  },
+  {
+    kind: "Education",
+    period: "2026.04 - 2026.07",
+    title: "내일배움캠프 Java 단기심화과정 7기 수료",
+    details: [
+      "MSA 구조와 데이터 흐름을 설계하고, 서비스를 배포하면서 대용량 트래픽과 장애 같은 운영 문제를 해결했습니다.",
+    ],
+  },
+  {
+    kind: "Education",
+    period: "2025.03 - 2025.07",
+    title: "크래프톤 정글 8기 수료",
+    details: [
+      "자료구조와 알고리즘, 운영체제, 네트워크, 시스템 프로그래밍을 C와 Python으로 직접 구현하며 컴퓨터가 동작하는 원리를 학습했습니다.",
+    ],
+  },
+  {
+    kind: "Education",
+    period: "2019.03 - 2025.08",
+    title: "경북대학교 전자공학부 학사",
+    details: [
+      "학점 3.58 / 4.3",
+      "마이크로프로세서 설계실험: STM32 기반 PWM 속도 제어 선풍기를 C로 개발해 A+ 평가를 받았습니다.",
+    ],
+  },
+  {
+    kind: "Experience",
+    period: "2024.01 - 2024.02",
+    title: "모키(moki) 현장실습 인턴",
+    details: [
+      "실제 상용 키오스크 단말기와 연동되는 버전 관리 백오피스 웹 애플리케이션의 프론트엔드와 백엔드를 모두 맡아 개발했습니다.",
+      "웹 개발 경험이 거의 없는 상태에서 필요한 기술을 익혀 적용하고, 기능마다 팀장님께 확인받아 4주 안에 완성했습니다.",
+    ],
+  },
+  {
+    kind: "Military",
+    period: "2020.12 - 2022.06",
+    title: "카투사 병장 만기전역",
+    details: [],
+  },
+];
+
+const techStack = [
+  { label: "Languages", items: ["Java", "Python", "TypeScript", "JavaScript", "C"] },
+  { label: "Backend", items: ["Spring Boot", "JPA", "FastAPI", "Node.js", "Express"] },
+  { label: "Frontend", items: ["React"] },
+  { label: "AI", items: ["OpenAI", "Ollama", "LangGraph", "MCP", "Langfuse"] },
+  { label: "Data", items: ["PostgreSQL", "ClickHouse", "Redis", "Kafka"] },
+  {
+    label: "Infra & Observability",
+    items: ["AWS", "Docker", "Terraform", "GitHub Actions", "Prometheus", "Grafana", "Loki"],
+  },
+];
+
+const aiWorkflow = [
+  {
+    title: "Multi-Agent Workflow",
+    body: "계획, 구현, 코드 리뷰, 테스트, 문서화를 독립된 AI Agent에 나누어 맡기고, 한 단계의 결과물을 다른 Agent가 검증합니다.",
+  },
+  {
+    title: "Review & Test Loop",
+    body: "git diff 기반 코드 리뷰와 테스트 Agent의 검증 결과를 구현 Agent가 반영하고, 그 내용을 작업 로그에 기록합니다.",
+  },
+  {
+    title: "Quality Gate",
+    body: "구현 후 문서와 작업 로그가 갱신되지 않으면 Task를 완료할 수 없도록 Hook을 구성해, 코드와 문서가 어긋나지 않게 유지합니다.",
+  },
+  {
+    title: "Human-in-the-loop",
+    body: "브랜치 생성, 커밋, Issue와 PR 생성 같은 실제 Git 작업은 직접 수행해 저장소에 반영되는 최종 변경을 통제합니다.",
+  },
+];
+
+const values = [
+  {
+    title: "실패 경로부터 정하는 개발자",
+    body: "분산 환경에서는 이벤트가 중복되거나 늦게 도착하고, 중간 단계가 실패하는 일이 반드시 생깁니다. 구현에 앞서 실패한 단계마다 데이터를 어떤 상태로 남길지 먼저 정하고, 그 기준을 통합 테스트로 검증합니다.",
+  },
+  {
+    title: "운영까지 설계하는 개발자",
+    body: "코드가 정상이어도 자원 한도나 시간대 설정 때문에 서비스가 동작하지 않을 수 있습니다. 배포 순서와 버전 추적, 재구축 절차까지 직접 설계하고 문서로 남기는 것을 개발의 일부로 여깁니다.",
+  },
+  {
+    title: "수치로 판단하는 개발자",
+    body: "개선 작업에서는 지표를 먼저 정하고, 효과와 함께 지연이나 비용 같은 부작용까지 측정한 뒤 적용 여부를 결정합니다. AI 도구가 만든 결과도 테스트와 평가셋으로 직접 검증합니다.",
+  },
+];
+
+const linkClass =
+  "rounded-sm underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
 
 export default function About() {
-  const { language }= useSettingsStore();
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-
-  if (!isHydrated) {
-    return null;
-  }
-
   return (
-    <div className="p-6">
-      <section className="max-w-6xl mx-auto space-y-6 py-10">
-        <div>
-          <Button href="/">{language === "Kor" ? "← 홈으로 돌아가기" : "← Back to Home"}</Button>
-        </div>
-        <h2 className="text-4xl font-bold text-white">About Me</h2>
-        <div className="space-y-4 text-slate-300">
-          <h3 className="text-xl font-semibold text-slate-200">
-            {language === "Kor" ? `"문제를 구조화하고, 끝까지 해결하는 개발자"` : `"Developer who structure and solve problems to the end"`}
-          </h3>
+    <div className="rise mx-auto w-full max-w-6xl px-5 pt-14 pb-24 sm:px-8 sm:pt-20">
+      <header className="max-w-3xl">
+        <p className="font-mono text-xs text-accent">About</p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-balance text-fg sm:text-5xl">
+          실패하는 경우와 운영 환경까지 확인하는 백엔드 개발자
+        </h1>
+        <div className="mt-8 space-y-4 leading-7 text-pretty text-fg-muted">
           <p>
-            {language === "Kor" ?
-              `저는 반도체에 관심이 있어 전자공학을 전공으로 선택했지만,
-              1학년 때 처음 접한 C언어 프로그래밍 수업을 계기로 제 진로가 바뀌기 시작했습니다.
-              문제를 코드로 해결해나가는 과정이 너무 재미있었고,
-              이후에는 임베디드 실험, 백오피스 개발, 실시간 대시보드 프로젝트까지
-              다양한 환경에서 개발을 경험하며 점점 더 개발자의 길을 확신하게 되었습니다.` : 
-              `I chose electronic engineering as my major because I was interested in semiconductors,
-              but my career path began to change with the C language programming class I first encountered in my first year.
-              The process of solving problems with code was so much fun,
-              and since then, I have experienced development in a variety of environments,
-              from embedded experiments, back-office development to real-time dashboard projects,
-              that I have become increasingly convinced of the developer's path.`
-            }
+            저는 기능이 동작하는 데서 멈추지 않고, 실패하는 경우와 운영 환경까지 확인하는 백엔드 개발자입니다. 분산
+            환경에서 이벤트가 중복되거나 늦게 도착하고 중간 단계가 실패하는 상황을 전제로, 구현에 앞서 실패한 단계마다
+            데이터를 어떤 상태로 남길지 먼저 정하고 그 기준을 통합 테스트로 검증해 왔습니다.
           </p>
           <p>
-            {language === "Kor" ?
-              `CS 기초를 탄탄히 다지기 위해 크래프톤 정글에서 운영체제, 알고리즘, 네트워크 등 전산학 기반을 집중적으로 학습했고,
-              지금은 기술을 넘어 문제를 해결하는 구조를 설계하는 개발자를 목표로 성장하고 있습니다.` : 
-              `I intensively learned the computer science foundations such as operating systems, algorithms, and networks at the Krafton Jungle,
-              and now I am growing with the aim of designing structures that solve problems beyond technology.`
-            }
+            개선 작업에서는 지표를 먼저 정하고, 바꾼 뒤에는 효과와 함께 지연이나 비용 같은 부작용까지 측정한 뒤 적용
+            여부를 결정합니다. 기대와 다른 수치가 나오면 원인을 끝까지 추적하고, AI 도구가 만든 결과도 테스트와 평가셋으로
+            직접 검증합니다.
           </p>
         </div>
+      </header>
 
-        <div className="space-y-4">
-          <h3 className="text-2xl font-semibold text-slate-200">Profile</h3>
-          <div className="group bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur-sm border border-white/8 rounded-2xl p-8 hover:border-white/18 transition-all duration-300 hover:transform">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-2 text-slate-300 text-base">
-              <p><span className="text-slate-200 font-semibold">{language === "Kor" ? "이름" : "Name"}</span> {language === "Kor" ? "박준식" : "Junsik Park"}</p>
-              <p><span className="text-slate-200 font-semibold">MBTI</span> ISFJ</p>
-              <p><span className="text-slate-200 font-semibold">{language === "Kor" ? "생년월일" : "Date of birth"}</span> 2000.02.15</p>
-              <p><span className="text-slate-200 font-semibold">{language === "Kor" ? "이메일" : "Email"}</span> qkrwns1478@gmail.com</p>
-              <p><span className="text-slate-200 font-semibold">{language === "Kor" ? "거주지" : "Location"}</span> {language === "Kor" ? "대구광역시 북구" : "Daegu, Republic of Korea"}</p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="https://github.com/qkrwns1478"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:underline"
-                >
-                  <FaGithub className="text-slate-200"/> Github
+      <Section index="01" title="Profile">
+        <MetaGrid
+          items={[
+            { label: "이름", value: "박준식" },
+            { label: "MBTI", value: "ISFJ" },
+            { label: "생년월일", value: <span className="font-mono">2000.02.15</span> },
+            { label: "거주지", value: "대구광역시 북구" },
+            {
+              label: "이메일",
+              value: (
+                <a href={`mailto:${site.email}`} className={linkClass}>
+                  {site.email}
                 </a>
-
-                <a
-                  href="https://munsik22.tistory.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:underline"
-                >
-                  <FaBookOpen className="text-slate-200"/> Blog
-                </a>
-              </div>
-            </div>
-          </div>
+              ),
+            },
+            {
+              label: "링크",
+              value: (
+                <span className="flex flex-wrap gap-x-5 gap-y-1">
+                  <a href={site.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    GitHub
+                  </a>
+                  <a href={site.blog} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Blog
+                  </a>
+                </span>
+              ),
+            },
+          ]}
+        />
+        <div className="flex flex-wrap gap-3">
+          <Button href={site.resume} external variant="primary">
+            <FileText className="h-4 w-4" aria-hidden />
+            이력서 PDF
+          </Button>
+          <Button href={site.portfolio} external>
+            <FileText className="h-4 w-4" aria-hidden />
+            포트폴리오 PDF
+          </Button>
         </div>
+      </Section>
 
-        <div className="space-y-2">
-          <h3 className="text-2xl font-semibold text-slate-200">Education</h3>
-          <ul className="list-disc pl-6 text-slate-300">
-            <li>
-              <strong className="text-slate-200">{language === "Kor" ? "경북대학교 전자공학부 학사" : "Bachelor of Electronics Engineering, Kyungpook National University"}</strong> <span><code>2019.03 - 2025.08</code></span>
-              <ul className="list-[square] pl-6">
-                <li>{language === "Kor" ? "임베디드 시스템, MCU 제어 등 하드웨어 기반 실험 수행" : "Perform hardware-based experiments : Embedded systems, MCU control, etc"}</li>
-              </ul>
-            </li>
-            <li>
-              <strong className="text-slate-200">{language === "Kor" ? "크래프톤 정글 8기 수료" : "KRAFTON JUNGLE 8th"}</strong> <span><code>2025.03 - 2025.07</code></span>
-              <ul className="list-[square] pl-6">
-                <li>{language === "Kor" ? 
-                  "OS(PintOS), 네트워크, 자료구조, 알고리즘 등 CS 기반 집중 교육" : 
-                  "CS-based intensive training : OS(PintOS), network, data structure, algorithms, etc"
-                }</li>
-                <li>{language === "Kor" ? "실전 프로젝트를 통해 백엔드/풀스택 실무 경험" : "Backend/Full-Stack hands-on experience with hands-on projects"}</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div className="space-y-2">
-          <h3 className="text-2xl font-semibold text-slate-200">Experience</h3>
-          <ul className="list-disc pl-6 text-slate-300">
-            <li>
-              <strong className="text-slate-200">moki | {language === "Kor" ? "키오스크 버전 관리 웹 백오피스 개발 (현장실습)" : "Kiosk Version Management Web Back Office Development (Internship)"}</strong> <span><code>2024.01 - 2024.02</code></span>
-              <ul className="list-[square] pl-6">
-                <li>{language === "Kor" ? "전국 사업지 단말기별 APK 버전 현황 조회 / 배포 기능 구현" : "Inquiry of APK version status by business terminal nationwide / implementation of distribution function"}</li>
-                <li>{language === "Kor" ? "관리자 권한, 업데이트 로그 추적 등 백오피스 실무 경험" : "Back-office hands-on experience, including administrator permissions, tracking update logs, etc"}</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div className="space-y-6">
-          <h3 className="text-2xl font-semibold text-slate-200">Tech Stack</h3>
-          <div className="group bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur-sm border border-white/8 rounded-2xl p-8 hover:border-white/18 transition-all duration-300 hover:transform">
-            <div className="mb-4">
-              <h4 className="text-lg font-semibold text-slate-200 mb-2">Languages</h4>
-              <div className="flex flex-wrap gap-2">
-                <Image src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white" alt="Ruby" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" width={0} height={28} style={{ width: 'auto' }} unoptimized />
+      <Section index="02" title="Education & Experience">
+        <ol>
+          {timeline.map((t) => (
+            <li key={t.title} className="group grid md:grid-cols-[10rem_1fr] md:gap-4">
+              <p className="pl-6 font-mono text-xs text-accent md:pt-1.5 md:pl-0">{t.period}</p>
+              <div className="relative border-l border-line pt-2 pb-10 pl-6 group-last:pb-0 md:pt-0 md:pl-8">
+                <span
+                  aria-hidden
+                  className="absolute top-2 -left-[4.5px] h-2 w-2 rounded-full bg-fg-subtle ring-4 ring-bg md:top-2.5"
+                />
+                <p className="font-mono text-xs text-fg-subtle">{t.kind}</p>
+                <h3 className="mt-1 text-lg font-semibold text-fg">{t.title}</h3>
+                {t.details.length > 0 && <Bullets items={t.details} className="mt-3" />}
               </div>
-            </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-            <div className="mb-4">
-              <h4 className="text-lg font-semibold text-slate-200 mb-2">Frontend</h4>
-              <div className="flex flex-wrap gap-2">
-                <Image src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue.js" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white" alt="jQuery" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Zustand-000000?style=for-the-badge&logo=zustand&logoColor=white" alt="Zustand" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-              </div>
+      <Section index="03" title="Tech Stack">
+        <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+          {techStack.map((g) => (
+            <div key={g.label}>
+              <h3 className="mb-3 font-mono text-xs text-fg-subtle">{g.label}</h3>
+              <TechTagList items={g.items} size="md" />
             </div>
-
-            <div className="mb-4">
-              <h4 className="text-lg font-semibold text-slate-200 mb-2">Backend & Database</h4>
-              <div className="flex flex-wrap gap-2">
-                <Image src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white" alt="Spring Boot" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Jinja-B41717?style=for-the-badge&logo=jinja&logoColor=white" alt="Jinja" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white" alt="Kafka" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/ClickHouse-FFDD00?style=for-the-badge&logo=clickhouse&logoColor=black" alt="ClickHouse" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold text-slate-200 mb-2">DevOps</h4>
-              <div className="flex flex-wrap gap-2">
-                <Image src="https://img.shields.io/badge/AWS EC2-FF9900?style=for-the-badge&logo=amazon-ec2&logoColor=white" alt="AWS EC2" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-                <Image src="https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white" alt="Gradle" width={0} height={28} style={{ width: 'auto' }} unoptimized />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
+      </Section>
 
-        <div className="space-y-4">
-          <h3 className="text-2xl font-semibold text-slate-200">{language === "Kor" ? "이런 개발자가 되고 싶어요" : "My Goals"}</h3>
-          <ul className="list-disc pl-6 text-slate-300 space-y-2">
-            <li>
-              <strong className="text-slate-200">{language === "Kor" ? "시스템을 이해하며 개발하는 사람" : "An expert who understands and develops systems"}</strong><br />
-              {language === "Kor" ? "단순 구현을 넘어, 데이터 흐름과 병목을 이해하고 최적화하는 데에 관심이 많습니다." : "Beyond simple implementation, understanding and optimizing data flows and bottlenecks is my concern."}
+      <Section
+        index="04"
+        title="AI-Assisted Development"
+        lead="AI에게 맡기되, 결과는 직접 검증하고 기록으로 남깁니다."
+      >
+        <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          {aiWorkflow.map((w) => (
+            <div key={w.title} className="bg-surface p-6">
+              <dt className="font-mono text-xs text-accent">{w.title}</dt>
+              <dd className="mt-3 leading-7 text-pretty text-fg-muted">{w.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section index="05" title="이런 개발자가 되고 싶어요">
+        <ul className="grid gap-3 lg:grid-cols-3">
+          {values.map((v, i) => (
+            <li key={v.title} className="rounded-xl border border-line bg-surface p-6">
+              <p className="font-mono text-xs text-fg-subtle">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-4 text-lg font-semibold text-balance text-fg">{v.title}</h3>
+              <p className="mt-3 leading-7 text-pretty text-fg-muted">{v.body}</p>
             </li>
-            <li>
-              <strong className="text-slate-200">{language === "Kor" ? "실행력 있는 문제 해결자" : "A viable problem solver"}</strong><br />
-              {language === "Kor" ? "아무도 맡지 않으려는 어려운 문제일수록 직접 해결하려고 합니다. 빠르게 실험하고 고치며 정답을 찾아가는 과정이 즐겁습니다." : "If it's a difficult problem that no one wants to take on, I try to solve it myself. It's fun to experiment quickly, fix it, and find the right answer."}
-            </li>
-            <li>
-              <strong className="text-slate-200">{language === "Kor" ? "성장에 진심인 동료" : "A growing colleague"}</strong><br />
-              {language === "Kor" ? "협업은 내 성장의 가속기라고 생각합니다. 코드 리뷰, 역할 분담, 팀 기획까지 모두 적극적으로 참여해왔습니다." : "I think collaboration is the accelerator of my growth. I've been actively involved in code review, role-sharing, and team planning."}
-            </li>
-          </ul>
-        </div>
-      </section>
+          ))}
+        </ul>
+      </Section>
     </div>
   );
 }
