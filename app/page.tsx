@@ -6,12 +6,11 @@ import { FaGithub } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
 import { techIconMap } from "./utils/techIcons";
 import ResponsiveText from "./components/ResponsiveText";
-import { useSettingsStore } from "./store/settingsStore";
 import { projects, Project } from "@/data/projects";
-import MetalButton from "./components/MetalButton";
+import Button from "./components/Button";
 
-const ProjectCard = ({ project, language }: { project: Project; language: "Kor" | "Eng" }) => {
-  const { title, desc, role } = project.translations[language];
+const ProjectCard = ({ project }: { project: Project }) => {
+  const { title, desc, role } = project;
   const [isHovered, setIsHovered] = useState(false);
 
   const cardVariants: Variants = {
@@ -78,40 +77,11 @@ const ProjectCard = ({ project, language }: { project: Project; language: "Kor" 
 };
 
 export default function Home() {
-  const { language } = useSettingsStore();
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     setIsHydrated(true);
   }, []);
-
-  // ── 섹션 진입 시 Robo에게 이벤트 전송 ─────────────────────────────────────
-  useEffect(() => {
-    if (!isHydrated) return;
-
-    const sectionIds = ["hero-section", "features-section", "tech-section", "links-section"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            window.dispatchEvent(
-              new CustomEvent("robo-section", {
-                detail: { sectionId: entry.target.id },
-              })
-            );
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [isHydrated]);
 
   const handleScroll = () => {
     const featuresSection = document.getElementById("features-section");
@@ -179,41 +149,34 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <section id="hero-section" className="min-h-screen flex flex-col justify-center items-center text-center space-y-8 py-16 px-4 sm:px-6 md:px-12 relative overflow-hidden">
-        <div className={"relative z-10 transition-all duration-1000 flex flex-col items-center"}>
+        <div className="relative z-10 transition-all duration-1000 flex flex-col items-center">
           <h1 className="text-4xl xs:text-5xl sm:text-6xl font-extrabold tracking-tight mb-6">
             <ResponsiveText
-              values={language === "Kor" ? ["안녕하세요,", "박준식입니다"] : ["Hello!", "I'm ParkJS"]}
-              className="metal-title slide-in-blur-top"
+              values={["안녕하세요,", "박준식입니다"]}
+              className="text-slate-100 slide-in-blur-top"
             />
           </h1>
           <div className="text-lg sm:text-xl max-w-2xl mx-auto text-slate-300/80 leading-relaxed mb-8">
             <ResponsiveText
               values={
-                language === "Kor"
-                  ? [
+                [
                       "창의적인 시도와 실전 중심 프로젝트를 즐기는",
                       "풀스택 개발자입니다.",
                       "기술의 본질을 이해하고,",
                       "사용자 경험을 설계하는 데 집중합니다.",
                     ]
-                  : [
-                      "A full-stack developer who enjoys",
-                      "creative attempts and hands-on projects",
-                      "Understand the nature of technology and",
-                      "focus on designing user experiences",
-                    ]
               }
-              groupSize={language === "Kor" ? 2 : 1}
+              groupSize={2}
               className="fade-in-expand"
             />
           </div>
           <div className="flex flex-col sm:flex-row justify-center items-center sm:space-x-6 space-y-4 sm:space-y-0 mb-12">
-            <MetalButton href="/about" className="w-48 fade-in-expand">
+            <Button href="/about" className="w-48 fade-in-expand">
               About Me
-            </MetalButton>
-            <MetalButton href="/projects" className="w-48 fade-in-expand">
+            </Button>
+            <Button href="/projects" className="w-48 fade-in-expand">
               Projects
-            </MetalButton>
+            </Button>
           </div>
 
           <motion.button
@@ -239,23 +202,21 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto">
           <motion.h2 variants={itemVariants} className="text-3xl font-bold text-center mb-4">
-            <span className="metal-title">
-              {language === "Kor" ? "주요 프로젝트" : "Featured Projects"}
+            <span className="text-slate-100">
+              주요 프로젝트
             </span>
           </motion.h2>
           <motion.div variants={itemVariants} className="text-center mb-12 max-w-2xl mx-auto">
             <ResponsiveText
               values={
-                language === "Kor"
-                  ? ["기술적 도전과 성장을 경험했던", "핵심 프로젝트들을 소개합니다."]
-                  : ["Introducing core projects where I", "experienced technical challenges and growth"]
+                ["기술적 도전과 성장을 경험했던", "핵심 프로젝트들을 소개합니다."]
               }
               className="text-slate-300/70"
             />
           </motion.div>
           <motion.div className="grid grid-cols-1 md:grid-cols-2 gap-8" variants={containerVariants}>
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} language={language} />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </motion.div>
         </div>
@@ -272,16 +233,14 @@ export default function Home() {
       >
         <div className="max-w-4xl mx-auto text-center">
           <motion.h2 variants={itemVariants} className="text-3xl font-bold mb-4">
-            <span className="metal-title">
-              {language === "Kor" ? "주요 기술 스택" : "Key Tech Stacks"}
+            <span className="text-slate-100">
+              주요 기술 스택
             </span>
           </motion.h2>
           <motion.div variants={itemVariants} className="text-center mb-12 max-w-2xl mx-auto">
             <ResponsiveText
               values={
-                language === "Kor"
-                  ? ["현재 사용중이거나", "사용했던 적이 있는 기술들입니다."]
-                  : ["These are technologies that are", "currently in use or have been used"]
+                ["현재 사용중이거나", "사용했던 적이 있는 기술들입니다."]
               }
               className="text-slate-300/70"
             />
@@ -314,14 +273,12 @@ export default function Home() {
       >
         <div className="max-w-4xl mx-auto">
           <motion.h2 variants={itemVariants} className="text-3xl font-bold text-center mb-4">
-            <span className="metal-title">
-              {language == "Kor" ? "더 알아보기" : "Learn More"}
+            <span className="text-slate-100">
+              더 알아보기
             </span>
           </motion.h2>
           <motion.p variants={itemVariants} className="text-slate-300/70 text-center mb-12 max-w-2xl mx-auto">
-            {language === "Kor"
-              ? "개발 과정과 기술적 인사이트를 공유하고 소통합니다."
-              : "Share and communicate the development process and technical insights"}
+            개발 과정과 기술적 인사이트를 공유하고 소통합니다.
           </motion.p>
           <motion.div className="grid md:grid-cols-2 gap-8" variants={containerVariants}>
             <motion.div
@@ -337,14 +294,12 @@ export default function Home() {
                     GitHub
                   </h3>
                   <p className="text-slate-400 text-sm">
-                    {language === "Kor" ? "오픈소스 & 프로젝트" : "Open Source & Project"}
+                    {"오픈소스 & 프로젝트"}
                   </p>
                 </div>
               </div>
               <p className="text-slate-300/80 mb-6 leading-relaxed">
-                {language === "Kor"
-                  ? "실제 개발한 프로젝트들의 소스코드와 기술적 구현 방식을 확인해보세요. 다양한 기술 스택으로 만든 실전 프로젝트들이 있습니다."
-                  : "Check out the source code and technical implementation of the projects you actually developed. There are hands-on projects made from various tech stacks."}
+                실제 개발한 프로젝트들의 소스코드와 기술적 구현 방식을 확인해보세요. 다양한 기술 스택으로 만든 실전 프로젝트들이 있습니다.
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4 text-sm text-slate-400">
@@ -361,7 +316,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center text-slate-300 hover:text-white transition-colors font-medium"
                 >
-                  {language === "Kor" ? "방문하기" : "Visit"}
+                  방문하기
                   <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
@@ -379,14 +334,12 @@ export default function Home() {
                     Tech Blog
                   </h3>
                   <p className="text-slate-400 text-sm">
-                    {language === "Kor" ? "개발 인사이트 & 경험" : "Dev Insights & Experiences"}
+                    {"개발 인사이트 & 경험"}
                   </p>
                 </div>
               </div>
               <p className="text-slate-300/80 mb-6 leading-relaxed">
-                {language === "Kor"
-                  ? "개발하면서 마주한 문제들과 해결 과정, 새로운 기술에 대한 학습 내용을 정리하고 공유합니다."
-                  : "Organize and share learning about problems, solutions, and new technologies encountered during development."}
+                개발하면서 마주한 문제들과 해결 과정, 새로운 기술에 대한 학습 내용을 정리하고 공유합니다.
               </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4 text-sm text-slate-400">
@@ -403,7 +356,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center text-slate-300 hover:text-white transition-colors font-medium"
                 >
-                  {language === "Kor" ? "방문하기" : "Visit"}
+                  방문하기
                   <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>

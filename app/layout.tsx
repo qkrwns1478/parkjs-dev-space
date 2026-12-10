@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Toaster } from "react-hot-toast";
 import { Code2, Zap, Target } from "lucide-react";
-import MenuSelector from "./components/MenuSelector";
-import CustomCursor from "./components/CustomCursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,7 +22,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" className="h-full">
       <body className={`h-full overflow-y-scroll min-h-screen flex flex-col bg-[#06080f] text-slate-200 ${geistSans.variable} ${geistMono.variable} antialiased`} >
-        <CustomCursor />
         <div className="relative min-h-screen w-full flex flex-col">
           {/* Animated Background */}
           <div className="fixed inset-0 -z-10">
@@ -51,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <header className="p-6 text-center shadow-md border-b border-white/8 sticky top-0 z-100 bg-[rgba(6,8,15,0.75)] backdrop-blur-md">
             <div className="mx-auto">
-              <h1 className="text-3xl font-bold metal-title">ParkJS&apos; DEV SPACE</h1>
+              <h1 className="text-3xl font-bold text-slate-100">ParkJS&apos; DEV SPACE</h1>
             </div>
           </header>
 
@@ -73,8 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             &copy; {new Date().getFullYear()} ParkJS. All rights reserved.
           </footer>
         </div>
-        <MenuSelector />
-        <Toaster position="top-center" />
       </body>
     </html>
   );

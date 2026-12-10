@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
-import MetalButton from "../components/MetalButton";
-import { useSettingsStore } from "../store/settingsStore";
+import Button from "../components/Button";
 
 const glitchVariants: Variants = {
   animate: {
@@ -46,7 +45,6 @@ const itemVariants: Variants = {
 };
 
 export default function ErrorPage() {
-  const { language } = useSettingsStore();
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
@@ -103,20 +101,18 @@ export default function ErrorPage() {
         {/* Error message */}
         <motion.div variants={itemVariants} className="space-y-2">
           <p className="text-xl sm:text-2xl font-semibold text-slate-200">
-            {language === "Kor" ? "페이지를 찾을 수 없습니다" : "Page Not Found"}
+            페이지를 찾을 수 없습니다
           </p>
           <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-            {language === "Kor"
-              ? "요청하신 페이지가 존재하지 않거나\n삭제된 것 같습니다."
-              : "The page you requested doesn't exist\nor may have been removed."}
+            {"요청하신 페이지가 존재하지 않거나\n삭제된 것 같습니다."}
           </p>
         </motion.div>
 
         {/* CTA */}
         <motion.div variants={itemVariants} className="pt-2 flex justify-center">
-          <MetalButton href="/" className="w-44">
-            {language === "Kor" ? "홈으로 돌아가기" : "Back to Home"}
-          </MetalButton>
+          <Button href="/" className="w-44">
+            홈으로 돌아가기
+          </Button>
         </motion.div>
       </motion.div>
     </section>
