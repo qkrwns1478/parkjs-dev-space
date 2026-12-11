@@ -6,8 +6,10 @@
 
 ## 주요 기능
 
-* **반응형 디자인**: 데스크탑, 태블릿, 모바일 등 모든 디바이스에서 최적의 경험을 제공합니다.
-* **동적 프로젝트 필터링**: 카테고리, 검색, 정렬 기능을 통해 원하는 프로젝트를 쉽게 찾아볼 수 있습니다.
+| 기능 | 설명 |
+| --- | --- |
+| 반응형 디자인 | 데스크탑, 태블릿, 모바일 등 모든 디바이스에서 최적의 경험을 제공합니다. |
+| 동적 프로젝트 필터링 | 카테고리, 검색, 정렬 기능을 통해 원하는 프로젝트를 쉽게 찾아볼 수 있습니다. |
 
 ## 기술 스택
 
@@ -15,5 +17,4 @@
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=badge&logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=badge&logo=typescript&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=badge&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=badge&logo=framer&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=badge&logo=vercel&logoColor=white)
