@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import type { Project } from "@/data/projects";
 import Button from "../components/Button";
 import { TechTagList } from "../components/TechTag";
-import { Bullets, ExternalAnchor } from "../components/Detail";
+import { AwardMark, Bullets, ExternalAnchor } from "../components/Detail";
 import ImageModal from "../components/ImageModal";
 import ProjectImage from "../components/ProjectImage";
 
@@ -170,11 +170,14 @@ function ProjectCard({ project: p, onZoom }: { project: Project; onZoom: (src: s
     <article className="rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8">
       <div className="flex flex-col gap-6 md:flex-row md:gap-8">
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-fg-subtle">
-            <span className="text-accent">{p.period}</span>
-            <span aria-hidden> · </span>
-            {p.category.join(" / ")}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="font-mono text-xs text-fg-subtle">
+              <span className="text-accent">{p.period}</span>
+              <span aria-hidden> · </span>
+              {p.category.join(" / ")}
+            </p>
+            {p.award && <AwardMark award={p.award} />}
+          </div>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-balance text-fg">{p.title}</h2>
           {p.desc && <p className="mt-1 text-fg-muted">{p.desc}</p>}
           <p className="mt-4 leading-7 text-pretty text-fg-muted">{p.summary}</p>

@@ -1,6 +1,6 @@
 {
   "name": "my-portfolio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -10,7 +10,6 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "framer-motion": "^12.43.0",
     "lucide-react": "^0.537.0",
     "next": "^16.5.1",
     "react": "^19.3.1",

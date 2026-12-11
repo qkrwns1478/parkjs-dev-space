@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FileText } from "lucide-react";
 import Button from "../components/Button";
 import { TechTagList } from "../components/TechTag";
@@ -10,24 +11,47 @@ export const metadata: Metadata = { title: "About" };
 const timeline = [
   {
     kind: "Education",
-    period: "2026.07 - 진행 중",
+    period: "2026.07 - 2027.06",
     title: "SSAFY 16기 Java 전공",
-    details: ["AI 모델의 원리와 구조, 학습 방법, AI를 활용한 서비스 개발 등 AI 분야 전반에 대한 이해를 쌓고 있습니다."],
+    details: [
+      "알고리즘: 자료구조와 알고리즘을 Java로 직접 구현하며 문제 해결 역량을 길렀습니다.",
+      "백엔드: Java와 Spring Boot로 REST API를 개발하고, 관계형 DB의 모델링과 SQL 활용을 학습했습니다.",
+      "프론트엔드: Vue로 화면을 개발하고 백엔드 API와 연동했습니다.",
+      "AI: AI 모델의 원리와 구조를 학습하고, AI를 활용한 서비스를 개발했습니다.",
+    ],
   },
   {
     kind: "Education",
     period: "2026.04 - 2026.07",
-    title: "내일배움캠프 Java 단기심화과정 7기 수료",
+    title: "내일배움캠프 Java 단기심화과정 7기",
     details: [
-      "MSA 구조와 데이터 흐름을 설계하고, 서비스를 배포하면서 대용량 트래픽과 장애 같은 운영 문제를 해결했습니다.",
+      "Spring Boot 프레임워크를 사용해 MSA 구조와 데이터 흐름을 설계했습니다.",
+      "서비스를 배포하면서 대용량 트래픽과 장애 같은 운영 문제를 해결했습니다.",
     ],
   },
   {
     kind: "Education",
     period: "2025.03 - 2025.07",
-    title: "크래프톤 정글 8기 수료",
+    title: "크래프톤 정글 8기",
     details: [
       "자료구조와 알고리즘, 운영체제, 네트워크, 시스템 프로그래밍을 C와 Python으로 직접 구현하며 컴퓨터가 동작하는 원리를 학습했습니다.",
+    ],
+  },
+  {
+    kind: "Experience",
+    period: "2024.01 - 2024.02",
+    title: "모키(moki) 현장실습 인턴",
+    details: [
+      "키오스크 버전 관리를 위한 백오피스 웹 애플리케이션을 개발하며 Github를 활용한 실무 협업 과정 경험을 했습니다.",
+      "개발 기초가 전무한 상황에서 책임감으로 단기간에 프로젝트를 완수하며 한계를 극복하는 끈기와 실행력을 배웠습니다.",
+    ],
+  },
+  {
+    kind: "Military",
+    period: "2020.12 - 2022.06",
+    title: "카투사 병장 만기전역",
+    details: [
+      "주한미군 부대에서 미군 동료들과 영어로 업무를 수행하며, 외국어 환경에서 요구사항을 정확하게 파악하고 전달하는 경험을 쌓았습니다."
     ],
   },
   {
@@ -36,32 +60,27 @@ const timeline = [
     title: "경북대학교 전자공학부 학사",
     details: [
       "학점 3.58 / 4.3",
+      "반도체소자, 전자회로, 운영체제, 임베디드까지 폭넓게 배웠습니다.",
       "마이크로프로세서 설계실험: STM32 기반 PWM 속도 제어 선풍기를 C로 개발해 A+ 평가를 받았습니다.",
     ],
   },
+];
+
+const awards = [
   {
-    kind: "Experience",
-    period: "2024.01 - 2024.02",
-    title: "모키(moki) 현장실습 인턴",
-    details: [
-      "실제 상용 키오스크 단말기와 연동되는 버전 관리 백오피스 웹 애플리케이션의 프론트엔드와 백엔드를 모두 맡아 개발했습니다.",
-      "웹 개발 경험이 거의 없는 상태에서 필요한 기술을 익혀 적용하고, 기능마다 팀장님께 확인받아 4주 안에 완성했습니다.",
-    ],
-  },
-  {
-    kind: "Military",
-    period: "2020.12 - 2022.06",
-    title: "카투사 병장 만기전역",
-    details: [],
+    date: "2026.07",
+    title: "내일배움캠프 최종프로젝트 대상",
+    issuer: "스파르타클럽",
+    project: { name: "산지직경", href: "/projects/sanji-jk" },
   },
 ];
 
 const techStack = [
   { label: "Languages", items: ["Java", "Python", "TypeScript", "JavaScript", "C"] },
   { label: "Backend", items: ["Spring Boot", "JPA", "FastAPI", "Node.js", "Express"] },
-  { label: "Frontend", items: ["React"] },
+  { label: "Frontend", items: ["React", "Next.js"] },
   { label: "AI", items: ["OpenAI", "Ollama", "LangGraph", "MCP", "Langfuse"] },
-  { label: "Data", items: ["PostgreSQL", "ClickHouse", "Redis", "Kafka"] },
+  { label: "Data", items: ["PostgreSQL", "MySQL", "Redis", "Kafka"] },
   {
     label: "Infra & Observability",
     items: ["AWS", "Docker", "Terraform", "GitHub Actions", "Prometheus", "Grafana", "Loki"],
@@ -133,7 +152,7 @@ export default function About() {
             { label: "이름", value: "박준식" },
             { label: "MBTI", value: "ISFJ" },
             { label: "생년월일", value: <span className="font-mono">2000.02.15</span> },
-            { label: "거주지", value: "대구광역시 북구" },
+            { label: "거주지", value: "경상북도 구미시" },
             {
               label: "이메일",
               value: (
@@ -188,7 +207,26 @@ export default function About() {
         </ol>
       </Section>
 
-      <Section index="03" title="Tech Stack">
+      <Section index="03" title="Awards">
+        <ul className="space-y-6">
+          {awards.map((a) => (
+            <li key={a.title} className="grid md:grid-cols-[10rem_1fr] md:gap-4">
+              <p className="font-mono text-xs text-accent md:pt-1.5">{a.date}</p>
+              <div className="mt-1 md:mt-0 md:pl-8">
+                <h3 className="text-lg font-semibold text-fg">{a.title}</h3>
+                <p className="mt-1 text-fg-muted">
+                  {a.issuer} ·{" "}
+                  <Link href={a.project.href} className={linkClass}>
+                    {a.project.name}
+                  </Link>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section index="04" title="Tech Stack">
         <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
           {techStack.map((g) => (
             <div key={g.label}>
@@ -200,7 +238,7 @@ export default function About() {
       </Section>
 
       <Section
-        index="04"
+        index="05"
         title="AI-Assisted Development"
         lead="AI에게 맡기되, 결과는 직접 검증하고 기록으로 남깁니다."
       >
@@ -214,7 +252,7 @@ export default function About() {
         </dl>
       </Section>
 
-      <Section index="05" title="이런 개발자가 되고 싶어요">
+      <Section index="06" title="이런 개발자가 되고 싶어요">
         <ul className="grid gap-3 lg:grid-cols-3">
           {values.map((v, i) => (
             <li key={v.title} className="rounded-xl border border-line bg-surface p-6">

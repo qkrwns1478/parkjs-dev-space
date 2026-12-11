@@ -33,8 +33,10 @@ const contributions = [
     items: [
       "전체 AWS 인프라를 8개 모듈로 코드화해 terraform apply 한 번으로 구축하고, destroy 이후에도 동일하게 재현할 수 있도록 구성했습니다.",
       "서비스 정의 Map과 반복문으로 App 서비스 9개의 Task Definition, ECS Service, CloudWatch Log Group, Service Discovery를 일괄 생성했습니다.",
-      "Bid 서비스에 CPU Target Tracking과 경매 마감 시간대 Scheduled Scaling(cron)을 함께 적용했습니다.",
+      "Bid 서비스를 별도의 ECS 서비스로 분리해 CPU Target Tracking으로 2개에서 6개까지 독립적으로 확장되도록 하고, 경매 마감 시간대 Scheduled Scaling(cron)을 함께 적용했습니다.",
       "동일한 모듈에 환경별 변수만 주입해 dev/prod를 분리하고 Kafka 대수와 인스턴스 사양 등을 차등 구성했습니다.",
+      "Terraform을 다시 적용할 때 CI/CD가 바꾼 배포 버전이나 자동 확장된 태스크 수를 이전 값으로 덮어쓰지 않도록, ECS 서비스에서 해당 항목을 관리 대상에서 제외했습니다.",
+      "재구축 절차와 state 복구 절차를 운영 문서와 스크립트로 정리했습니다.",
     ],
   },
   {
@@ -42,7 +44,7 @@ const contributions = [
     label: "GitHub Actions",
     items: [
       "빌드부터 ECR 이미지 Push, 운영 배포까지 이어지는 전체 배포 파이프라인을 구축했습니다.",
-      "Fargate On-Demand vCPU 계정 한도를 넘지 않도록 10개 서비스를 4개 Wave로 나눠 순차 배포했습니다.",
+      "10개 서비스를 동시에 롤링 배포하면 계정의 Fargate 한도인 30 vCPU를 초과하는 문제를, 의존성과 기동 특성에 따라 4단계로 나눈 순차 배포로 해결해 배포 중 최대 사용량을 약 27.5 vCPU로 제한했습니다. 한 단계의 모든 서비스가 안정화된 뒤에 다음 단계를 시작합니다.",
       "latest 대신 Commit SHA로 이미지 태그를 고정하고, 배포마다 새 Task Definition Revision을 등록해 배포 커밋 추적과 즉시 롤백이 가능하도록 했습니다.",
       "Kafka 3대와 모니터링 EC2는 S3로 설정 파일을 전달한 뒤 SSM Run Command로 원격 배포하고, 인스턴스별 상태와 로그까지 확인하도록 자동화했습니다.",
     ],
@@ -74,6 +76,7 @@ export default function SanjiJKDetail() {
         title="산지직경"
         subtitle="실시간 B2B 농수산물 경매 플랫폼"
         period="2026.06 ~ 2026.07"
+        award="내일배움캠프 최종프로젝트 대상"
         summary="실시간 경매 트래픽과 서비스별 운영 특성을 고려해 AWS 인프라와 배포 환경을 설계했습니다. 반복 가능한 IaC, 계정 한도를 고려한 단계적 배포, 커밋 단위 추적과 롤백, 통합 모니터링을 중심으로 운영 기반을 구축했습니다."
         links={[{ href: "https://github.com/BankRupang/san-ji-jik-kyeng", label: "GitHub 저장소" }]}
       />
@@ -90,7 +93,7 @@ export default function SanjiJKDetail() {
       <div className="mt-6">
         <StatGrid>
           <Stat value="8개" label="Terraform 모듈로 전체 AWS 인프라 코드화" />
-          <Stat value="4개 Wave" label="10개 서비스 순차 배포" />
+          <Stat value="4단계" label="10개 서비스 순차 배포, 최대 약 27.5 vCPU" />
           <Stat value="22개" label="Docker Compose로 통합한 서비스" />
         </StatGrid>
       </div>

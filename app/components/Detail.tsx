@@ -4,7 +4,7 @@
  */
 import Link from "next/link";
 import { ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Award } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 export function DetailShell({ children }: { children: ReactNode }) {
@@ -32,22 +32,36 @@ export interface ExternalLink {
   label: string;
 }
 
+export function AwardMark({ award }: { award: string }) {
+  return (
+    <span className="inline-flex items-center gap-1 text-xs font-medium text-fg">
+      <Award className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+      {award}
+    </span>
+  );
+}
+
 export function DetailHeader({
   title,
   subtitle,
   period,
+  award,
   summary,
   links = [],
 }: {
   title: string;
   subtitle?: string;
   period: string;
+  award?: string;
   summary: ReactNode;
   links?: ExternalLink[];
 }) {
   return (
     <header className="mt-6 border-b border-line pb-10">
-      <p className="font-mono text-xs text-accent">{period}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <p className="font-mono text-xs text-accent">{period}</p>
+        {award && <AwardMark award={award} />}
+      </div>
       <h1 className="mt-3 text-4xl font-bold tracking-tight text-balance text-fg sm:text-5xl">{title}</h1>
       {subtitle && <p className="mt-2 text-lg text-fg-muted">{subtitle}</p>}
       <p className="mt-6 max-w-3xl leading-7 text-pretty text-fg-muted">{summary}</p>
